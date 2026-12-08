@@ -242,43 +242,103 @@ const PORTFOLIO_DATA = {
             url: null
         },
         {
-            id: "cert-fortinet",
-            titulo: "Especialización en Seguridad Perimetral, SD-WAN & ZTNA",
-            institucion: "Fortinet Network Security Architecture",
-            anio: "2024",
+            id: "cert-fortinet-nse3",
+            titulo: "Fortinet NSE 3 — Network Security Associate (Product & Architecture)",
+            institucion: "Fortinet Training Institute",
+            anio: "2023",
             categoria: "Ciberseguridad",
-            credencialId: "Implementación Empresarial",
-            descripcion: "Configuración avanzada de políticas de firewall de próxima generación, túneles VPN IPsec/SSL, balanceo SD-WAN y acceso Zero-Trust.",
-            url: null
+            credencialId: "Folio: cFE0z8Q0Uh",
+            descripcion: "Especialización en arquitectura de soluciones Fortinet Security Fabric, defensa perimetral avanzada y protección contra amenazas empresariales.",
+            url: "https://training.fortinet.com/mod/customcert/verify_certificate.php"
         },
         {
-            id: "cert-veeam",
-            titulo: "Arquitectura de Continuidad Operativa & Disaster Recovery",
-            institucion: "Veeam Backup & Replication",
+            id: "cert-fortinet-nse2",
+            titulo: "Fortinet NSE 2 — The Evolution of Cybersecurity",
+            institucion: "Fortinet Training Institute",
             anio: "2023",
-            categoria: "Infraestructura",
-            credencialId: "DRP & RPO/RTO",
-            descripcion: "Diseño e implementación de políticas de respaldo empresarial, replicación de máquinas virtuales VMware ESXi y pruebas de recuperación ante desastres.",
-            url: null
+            categoria: "Ciberseguridad",
+            credencialId: "Folio: t3gWJMdgzb",
+            descripcion: "Análisis del panorama global de ciberamenazas, vectores de ataque modernos y arquitecturas de defensa en profundidad.",
+            url: "https://training.fortinet.com/mod/customcert/verify_certificate.php"
         },
         {
-            id: "cert-serverless",
-            titulo: "Arquitectura Serverless, PostgreSQL & Row Level Security",
-            institucion: "Supabase & Modern Web Engineering",
+            id: "cert-fortinet-nse1",
+            titulo: "Fortinet NSE 1 — Information Security Awareness",
+            institucion: "Fortinet Training Institute",
+            anio: "2023",
+            categoria: "Ciberseguridad",
+            credencialId: "Folio: P195C79tN",
+            descripcion: "Fundamentos de seguridad de la información, gobierno de riesgos, protección de identidad y mitigación de ingeniería social.",
+            url: "https://training.fortinet.com/mod/customcert/verify_certificate.php"
+        },
+        {
+            id: "cert-pentesting-web",
+            titulo: "Seguridad Ofensiva, Hacking Web & Pentesting",
+            institucion: "Udemy Academy (Instr. Víctor G)",
             anio: "2025",
-            categoria: "Desarrollo & Cloud",
-            credencialId: "FinanzasMX Core",
-            descripcion: "Modelado de bases de datos relacionales seguras, políticas RLS multi-tenant, autenticación JWT y lógica de negocio en JavaScript modular.",
+            categoria: "Ciberseguridad",
+            credencialId: "UC-fe58fab9-e06f-4faa-ae8f-52a02ce88b8f",
+            descripcion: "Auditoría de vulnerabilidades en aplicaciones web (OWASP), pruebas de penetración y endurecimiento de arquitecturas web.",
+            url: "https://ude.my/UC-fe58fab9-e06f-4faa-ae8f-52a02ce88b8f"
+        },
+        {
+            id: "cert-kali-linux",
+            titulo: "Ethical Hacking & Auditoría de Sistemas en Kali Linux",
+            institucion: "Udemy Academy (Instr. Erasmo C. Ortuño)",
+            anio: "2025",
+            categoria: "Ciberseguridad",
+            credencialId: "UC-ef4ca735-bd5c-41cc-9930-5c176121334e",
+            descripcion: "Reconocimiento de redes, análisis de superficies de ataque y validación de seguridad en entornos Linux.",
+            url: "https://ude.my/UC-ef4ca735-bd5c-41cc-9930-5c176121334e"
+        },
+        {
+            id: "cert-gdata-cyberdefense",
+            titulo: "Programa Integral de Ciberdefensa, Cumplimiento & Gestión de Riesgos (10 Módulos)",
+            institucion: "G DATA CyberDefense AG Academy (Bochum, Alemania)",
+            anio: "2022",
+            categoria: "Ciberseguridad",
+            credencialId: "G DATA CyberDefense Approved",
+            descripcion: "Certificación integral avalada por G DATA CyberDefense AG cubriendo defensa contra Ransomware, Phishing, Malware e Ingeniería Social; gobierno de datos bajo cumplimiento GDPR, clasificación de información, políticas BYOD, trabajo remoto seguro y protección en entornos Cloud.",
             url: null
         },
         {
-            id: "cert-m365",
-            titulo: "Administración de Identidad Híbrida & Microsoft 365",
-            institucion: "Microsoft Entra ID & Windows Server",
-            anio: "2023",
-            categoria: "Infraestructura",
-            credencialId: "Hybrid Identity",
-            descripcion: "Gobierno de identidades, políticas de grupo (GPO), endurecimiento de servidores (Hardening) y administración de entornos colaborativos empresariales.",
+            id: "cert-aws-cloud",
+            titulo: "Fundamentos de Arquitectura Cloud & Servicios en Amazon Web Services (AWS)",
+            institucion: "Udemy Academy (Instr. German Hernandez)",
+            anio: "2025",
+            categoria: "Cloud & Serverless",
+            credencialId: "UC-1cbb89d0-0598-45d8-8ded-33a204b57eed",
+            descripcion: "Despliegue de infraestructura en la nube, cómputo elástico, almacenamiento, redes virtuales (VPC) y gestión de accesos IAM en AWS.",
+            url: "https://ude.my/UC-1cbb89d0-0598-45d8-8ded-33a204b57eed"
+        },
+        {
+            id: "cert-soporte-macos",
+            titulo: "Administración y Soporte Técnico en Ecosistemas Apple macOS",
+            institucion: "Udemy Academy (Instr. Gabriel Flores)",
+            anio: "2025",
+            categoria: "Infraestructura & Soporte",
+            credencialId: "UC-0f94efdc-4b39-4835-aae1-0a36d2b74613",
+            descripcion: "Diagnóstico avanzado, mantenimiento, gestión de dispositivos y resolución de incidencias en entornos corporativos macOS.",
+            url: "https://ude.my/UC-0f94efdc-4b39-4835-aae1-0a36d2b74613"
+        },
+        {
+            id: "cert-hardware-laptops",
+            titulo: "Ingeniería de Hardware y Diagnóstico Electrónico de Equipos Portátiles",
+            institucion: "Udemy Academy (Instr. Allan Montero)",
+            anio: "2024",
+            categoria: "Infraestructura & Soporte",
+            credencialId: "UC-8128c3f3-630d-4c2d-8177-d0f4ae426a80",
+            descripcion: "Mantenimiento correctivo/preventivo a nivel componente, diagnóstico físico y recuperación de estaciones de trabajo móviles.",
+            url: "https://ude.my/UC-8128c3f3-630d-4c2d-8177-d0f4ae426a80"
+        },
+        {
+            id: "cert-santander-excel",
+            titulo: "Analítica de Datos, Modelado Financiero & Inteligencia de Negocio en Excel",
+            institucion: "Santander Open Academy",
+            anio: "2024",
+            categoria: "Datos & Gestión TI",
+            credencialId: "Certificado Oficial (8h)",
+            descripcion: "Estructuración de datos operativos, tablas dinámicas, funciones avanzadas y análisis cuantitativo para la toma de decisiones ejecutivas.",
             url: null
         }
     ]

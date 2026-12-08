@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Luna Yáñez | Arquitecto de Infraestructura TI, Ciberseguridad & Soluciones Serverless</title>
+    <meta name="description" content="Portafolio Ejecutivo de Emmanuel Luna Yáñez. Especialista en Alta Disponibilidad, Ciberseguridad Zero-Trust, Redes Corporativas y Desarrollo de Soluciones Serverless asistidas por IA.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151f32',
+                            950: '#090d16'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* Estilos personalizados y optimización de impresión PDF */
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 19px;
+            width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #06b6d4, transparent);
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt !important;
+            }
+            .no-print, nav, footer, #admin-modal, #detail-modal, #toast-container {
+                display: none !important;
+            }
+            section {
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+                page-break-inside: avoid;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+            .dark * {
+                background-color: transparent !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- NAVEGACIÓN SUPERIOR -->
+    <nav class="sticky top-0 z-40 glass-nav bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#perfil" class="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center font-mono text-sm shadow-md shadow-blue-500/20">EL</span>
+                <span class="hidden sm:inline">Emmanuel<span class="text-blue-600 dark:text-cyan-400">.Arch</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#perfil" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Perfil</a>
+                <a href="#experiencia" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Trayectoria</a>
+                <a href="#proyectos" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Casos de Estudio</a>
+                <a href="#habilidades" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Stack & Capacidades</a>
+                <a href="#certificados" class="hover:text-blue-600 dark:hover:text-cyan-400 transition">Credenciales</a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button id="theme-toggle" title="Cambiar tema" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                </button>
+                <button id="btn-print-cv" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Exportar PDF</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO / PERFIL PROFESIONAL -->
+        <section id="perfil" data-section="Perfil" class="py-12 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
+            <div id="hero-container"></div>
+        </section>
+
+        <!-- 2. EXPERIENCIA LABORAL -->
+        <section id="experiencia" data-section="Experiencia" class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Historial Operativo & Liderazgo</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Experiencia Profesional</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">+6 años garantizando continuidad operativa 24/7 y transformación tecnológica.</p>
+            </div>
+            <div id="experience-container" class="relative timeline-line space-y-8 pl-2"></div>
+        </section>
+
+        <!-- 3. PROYECTOS DESTACADOS (CASOS DE ESTUDIO) -->
+        <section id="proyectos" data-section="Proyectos" class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Arquitectura & Implementación</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Casos de Estudio & Proyectos</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Ingeniería de software serverless, modernización de sites y despliegue crítico.</p>
+            </div>
+            <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- 4. HABILIDADES TÉCNICAS Y METODOLÓGICAS -->
+        <section id="habilidades" data-section="Habilidades" class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
+            <div class="mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Dominio Tecnológico</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Arquitectura de Conocimientos & Stack</h2>
+            </div>
+            <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 5. CERTIFICADOS Y FORMACIÓN -->
+        <section id="certificados" data-section="Certificados" class="py-14 md:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Validación Académica & Técnica</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Formación y Credenciales</h2>
+                </div>
+                <!-- Filtros dinámicos -->
+                <div id="cert-filters" class="flex flex-wrap gap-2 no-print"></div>
+            </div>
+            <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-8 mt-10 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span>© <span id="current-year"></span> Emmanuel Luna Yáñez.</span>
+                <span class="hidden sm:inline">• Arquitectura Serverless & Cloud Telemetry.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="tracking-badge" class="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Sesión Activa
+                </span>
+                <button id="btn-open-admin" title="Panel de Analítica Privado" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALLES (PROYECTOS / CERTIFICADOS) -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+                <h3 id="modal-title" class="text-xl font-bold">Detalle</h3>
+                <button id="btn-close-detail" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 space-y-4 text-sm leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- MODAL PANEL DE ANALÍTICA PRIVADO (MODO ADMIN) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 no-print">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            <!-- Header Admin -->
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg">Centro de Telemetría & Analítica de Reclutadores</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Acceso restringido vía Supabase Auth + RLS</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-admin-logout" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition">
+                        Cerrar Sesión
+                    </button>
+                    <button id="btn-close-admin" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vista Login Admin -->
+            <div id="admin-login-view" class="p-8 max-w-md mx-auto">
+                <form id="admin-login-form" class="space-y-4">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-600/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-lg">Autenticación de Administrador</h4>
+                        <p class="text-xs text-slate-500 mt-1">Inicia sesión para consultar métricas de visitas y generar enlaces.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Correo Electrónico</label>
+                        <input type="email" id="admin-email" required placeholder="emmans0621@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Contraseña</label>
+                        <input type="password" id="admin-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <p id="admin-login-error" class="text-xs text-rose-500 hidden"></p>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/20 transition">
+                        Ingresar al Panel
+                    </button>
+                </form>
+            </div>
+
+            <!-- Vista Dashboard Admin -->
+            <div id="admin-dashboard-view" class="hidden p-5 sm:p-6 space-y-6">
+                <!-- Generador de Enlaces Personalizados -->
+                <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-blue-600/10 via-cyan-500/10 to-transparent border border-blue-500/20">
+                    <h4 class="text-sm font-bold flex items-center gap-2 text-blue-700 dark:text-cyan-300 mb-2">
+                        <i class="fa-solid fa-link"></i> Generador de Enlaces Rastreados para Vacantes
+                    </h4>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="ref-generator-input" placeholder="Ej. google, bbva, amazon, reclutador_ana" class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <button id="btn-copy-ref-link" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
+                            <i class="fa-regular fa-copy"></i> Copiar Enlace
+                        </button>
+                    </div>
+                    <p id="generated-link-preview" class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-2 truncate"></p>
+                </div>
+
+                <!-- KPIs Principales -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis"></div>
+
+                <!-- Grid de Analíticas -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Visitas por Reclutador / Empresa -->
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-sm">Visitas por Reclutador / Empresa (ref)</h4>
+                            <button id="btn-refresh-analytics" class="text-xs text-blue-600 dark:text-cyan-400 hover:underline">
+                                <i class="fa-solid fa-rotate-right"></i> Actualizar
+                            </button>
+                        </div>
+                        <div id="admin-refs-table" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+                    </div>
+
+                    <!-- Secciones Más Leídas -->
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                        <h4 class="font-bold text-sm mb-3">Interés por Sección (IntersectionObserver)</h4>
+                        <div id="admin-sections-chart" class="space-y-3 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Historial Cronológico de Eventos -->
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                    <h4 class="font-bold text-sm mb-3">Bitácora Cronológica de Interacciones</h4>
+                    <div class="overflow-x-auto max-h-72 overflow-y-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+                                    <th class="py-2 px-3">Fecha / Hora</th>
+                                    <th class="py-2 px-3">Origen (ref)</th>
+                                    <th class="py-2 px-3">Acción</th>
+                                    <th class="py-2 px-3">Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-events-tbody" class="divide-y divide-slate-200/60 dark:divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 no-print"></div>
+
+    <!-- SCRIPTS MODULARES -->
+    <script src="portfolio-core.js"></script>
+    <script src="portfolio-ui.js"></script>
+</body>
+</html>

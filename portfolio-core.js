@@ -1,6 +1,6 @@
 /**
  * portfolio-core.js
- * Capa de Datos Multi-Perfil, Motor de Compatibilidad ATS, Telemetría Silenciosa y Lógica de Negocio.
+ * Capa de Datos Multi-Perfil Profunda, Motor ATS, Telemetría Silenciosa y Lógica de Negocio.
  */
 
 const SUPABASE_CONFIG = {
@@ -11,46 +11,16 @@ const SUPABASE_CONFIG = {
 const supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
 
 /**
- * DICCIONARIO DE PERFILES DINÁMICOS POR VACANTE (?ref=clave)
- */
-const PERFILES_VACANTES = {
-    default: {
-        titulo: "Arquitecto de Infraestructura TI, Ciberseguridad & Soluciones Serverless",
-        subtitulo: "Especialista en Alta Disponibilidad (24/7), Seguridad Zero-Trust, Lógica de Negocio e Ingeniería Asistida por IA",
-        disponibilidad: "Disponible para roles de Liderazgo Técnico, Arquitectura TI & Desarrollo de Soluciones",
-        resumen: "Ingeniero en Tecnologías de la Información con más de 7 años de trayectoria liderando ecosistemas críticos de misión empresarial y manufactura continua. Combino una sólida base en arquitectura de infraestructura híbrida, virtualización de alto rendimiento, redes segmentadas y ciberdefensa perimetral (Zero-Trust / EDR), con el diseño de aplicaciones web serverless modernas, modelado relacional en PostgreSQL y automatización inteligente asistida por IA. Enfocado en traducir reglas complejas de negocio en sistemas resilientes, seguros y de cero tiempos muertos.",
-        ordenHabilidades: [0, 1, 2, 3, 4],
-        habilidadesExtra: []
-    },
-    hyundai: {
-        titulo: "IT Security Sr. Specialist & Network Security Architect",
-        subtitulo: "Ciberdefensa Perimetral (FortiGate/EDR), Gestión de Incidentes (RCA / SLAs), Windows/Linux Hardening & Continuidad Industrial 24/7",
-        disponibilidad: "Edición Ejecutiva: IT Security & Network Operations • Hyundai Autoever",
-        resumen: "Ingeniero en Tecnologías de la Información con +7 años de experiencia asegurando infraestructuras críticas, redes corporativas y entornos de manufactura continua 24/7. Especializado en administración y actualización de soluciones de seguridad (FortiGate NGFW, SD-WAN, VPN IPsec/SSL, ZTNA, CrowdStrike Falcon, SentinelOne), gobierno de accesos (Active Directory / Entra ID), análisis de causa raíz (RCA), documentación para Security Assessments, control de contratos/garantías de seguridad y cumplimiento estricto de SLAs bajo entornos híbridos Windows Server y Linux.",
-        ordenHabilidades: [1, 4, 0, 2, 3],
-        habilidadesExtra: []
-    },
-    qvitek: {
-        titulo: "Coordinador de Infraestructura TI, Redes & Seguridad (Entorno Automotriz / 24-7)",
-        subtitulo: "VMware ESXi/vCenter, Redes Cisco/Meraki, Fortinet NGFW/VPN, Veeam DRP/BCP, Administración de Site/UPS & Coordinación NOC/SOC",
-        disponibilidad: "Edición Especializada: Infraestructura Crítica & Proyectos TI • Qvitek",
-        resumen: "Ingeniero en Tecnologías de la Información con +7 años de experiencia liderando proyectos de migración de servidores, redes LAN/WAN/WLAN (Cisco, Meraki, VoIP), virtualización VMware y seguridad perimetral Fortinet en plantas de manufactura continua 24/7. Amplia trayectoria gestionando respaldos críticos con Veeam Backup, pruebas de DRP/BCP, administración de centros de cómputo (Site y UPS), coordinación con equipos NOC/SOC, negociación con proveedores bajo SLAs estrictos y preparación de evidencias para auditorías de seguridad.",
-        ordenHabilidades: [1, 4, 0, 2, 3],
-        habilidadesExtra: [
-            "Almacenamiento & Hiperconvergencia (NAS, fundamentos de vSAN / SAN y arquitectura Dell VxRail HCI)",
-            "Seguridad de Datos & Cumplimiento (Controles DLP en Fortinet, marcos ISO 27001 y estándares automotrices TISAX — Nivel Base)"
-        ]
-    }
-};
-
-/**
- * DATOS ESTRUCTURADOS DEL PORTAFOLIO (Emmanuel Luna Yáñez)
+ * DATOS BASE MAESTROS DEL PORTAFOLIO (Emmanuel Luna Yáñez)
  */
 const PORTFOLIO_DATA = {
     perfil: {
         nombre: "Emmanuel Luna Yáñez",
-        ...PERFILES_VACANTES.default,
+        titulo: "Arquitecto de Infraestructura TI, Ciberseguridad & Soluciones Serverless",
+        subtitulo: "Especialista en Alta Disponibilidad (24/7), Seguridad Zero-Trust, Lógica de Negocio e Ingeniería Asistida por IA",
+        disponibilidad: "Disponible para roles de Liderazgo Técnico, Arquitectura TI & Desarrollo de Soluciones",
         ubicacion: "Morelos, México (Disponibilidad Híbrida / Remota)",
+        resumen: "Ingeniero en Tecnologías de la Información con más de 7 años de trayectoria liderando ecosistemas críticos de misión empresarial y manufactura continua. Combino una sólida base en arquitectura de infraestructura híbrida, virtualización de alto rendimiento, redes segmentadas y ciberdefensa perimetral (Zero-Trust / EDR), con el diseño de aplicaciones web serverless modernas, modelado relacional en PostgreSQL y automatización inteligente asistida por IA. Enfocado en traducir reglas complejas de negocio en sistemas resilientes, seguros y de cero tiempos muertos.",
         contacto: {
             email: "emmans0621@gmail.com",
             telefono: "+52 777 615 7529",
@@ -58,51 +28,51 @@ const PORTFOLIO_DATA = {
             github: "https://github.com/emmans5917-star"
         },
         metricas: [
-            { valor: "+7 Años", etiqueta: "Infraestructura & Redes 24/7" },
+            { valor: "+7 Años", etiqueta: "Continuidad Operativa 24/7" },
             { valor: "0 Paros", etiqueta: "En Migraciones Críticas" },
-            { valor: "VMware + Meraki", etiqueta: "Fortinet & Veeam DRP/BCP" },
-            { valor: "Site & SLAs", etiqueta: "Gestión de Proyectos & NOC/SOC" }
+            { valor: "Zero-Trust", etiqueta: "Ciberdefensa & SD-WAN" },
+            { valor: "Serverless", etiqueta: "PostgreSQL + RLS + IA" }
         ]
     },
 
     experiencia: [
         {
             id: "exp-lavin",
-            puesto: "Coordinador de Seguridad TI, Infraestructura y Continuidad Operativa",
+            puesto: "Coordinador de Arquitectura de Infraestructura, Ciberseguridad y Operaciones TI",
             empresa: "Industrias Lavin de México",
             periodo: "Agosto 2022 – Actualidad",
             ubicacion: "Jiutepec, Morelos",
             modalidad: "Liderazgo de Área",
-            resumen: "Dirección integral de proyectos de migración, infraestructura virtualizada, redes Cisco/Meraki, seguridad perimetral Fortinet, respaldos Veeam y planes DRP/BCP.",
+            resumen: "Dirección estratégica de la infraestructura tecnológica corporativa, gobierno de identidad, ciberdefensa perimetral y continuidad de negocio para operaciones empresariales.",
             responsabilidades: [
-                "Virtualización, Servidores y Centros de Cómputo (Site / UPS): Administración de clústeres VMware ESXi, Windows Server (2019/2022) y entornos Linux; supervisión integral de cuarto de servidores, energía ininterrumpida (UPS), Active Directory, Entra ID, DNS, DHCP y controladores de dominio (DC).",
-                "Respaldos Críticos y Continuidad de Negocio (DRP / BCP): Administración, monitoreo y actualización de políticas de respaldo mediante Veeam Backup & Replication, almacenamiento NAS y ejecución de pruebas periódicas de DRP/BCP garantizando RPO y RTO.",
-                "Redes Corporativas (Cisco / Meraki) y Seguridad Perimetral (Fortinet / SOC): Administración de switches, puntos de acceso, VLANs y enlaces LAN/WAN multimarca (Cisco, Meraki, Ubiquiti); configuración de reglas de firewall Fortinet, VPN IPsec/SSL, ZTNA y EDR (CrowdStrike, SentinelOne).",
-                "Gestión de Incidentes, Proveedores y Auditorías TI: Coordinación de atención a incidentes con proveedores bajo SLAs estrictos, análisis de causa raíz (RCA), documentación técnica, inventarios (Snipe-IT) y generación de evidencias de control.",
-                "Continuidad de ERP y Bases de Datos: Supervisión de disponibilidad y mantenimiento SQL para SAP Business One y flujos de datos en Retail Link."
+                "Arquitectura de Virtualización y Gobierno de Identidad: Diseño y administración de clústeres virtualizados sobre VMware ESXi y Windows Server (2019/2022), orquestando identidades híbridas con Active Directory, Microsoft Entra ID, GPO, DNS, DHCP y granjas RDS.",
+                "Ingeniería de Resiliencia y Recuperación ante Desastres (DRP): Implementación de estrategias inmutables de respaldo y replicación mediante Veeam Backup & Replication, garantizando el cumplimiento estricto de métricas RPO y RTO.",
+                "Ciberseguridad Perimetral, SD-WAN y Endpoint Detection (EDR): Arquitectura de redes empresariales multimarca (Cisco, Meraki, Ubiquiti, Omada) protegidas mediante políticas avanzadas en FortiGate (SD-WAN, VPN IPsec/SSL, ZTNA) y protección autónoma de endpoints con CrowdStrike Falcon y SentinelOne.",
+                "Continuidad de ERP e Inteligencia de Negocio: Aseguramiento de disponibilidad, mantenimiento e integridad de bases de datos SQL para SAP Business One y supervisión de flujos de datos en Retail Link para la toma de decisiones ejecutivas.",
+                "Gobierno TI, FinOps y Gestión de Activos (ITAM): Liderazgo de proyectos tecnológicos, negociación de SLAs con carriers y proveedores cloud, administración de ecosistema Microsoft 365 y trazabilidad de activos con Snipe-IT."
             ],
             logros: [
-                "Diseño y coordinación de proyecto de renovación y migración de infraestructura crítica (+5 años de antigüedad) logrando 0 minutos de inactividad operativa.",
-                "Optimización de reglas en Fortinet e incremento sustancial en el cumplimiento de SLAs mediante checklists diarios y coordinación directa con proveedores.",
-                "Consolidación estratégica de servicios de hosting y soporte, reduciendo costos operativos y asegurando vigencia de garantías."
+                "Ejecución exitosa del proyecto de renovación tecnológica integral de infraestructura crítica (+5 años de antigüedad) logrando 0 minutos de inactividad operativa.",
+                "Consolidación estratégica de servicios de hosting bajo un esquema unificado, optimizando costos operativos y mejorando los tiempos de respuesta de soporte.",
+                "Incremento sustancial en el cumplimiento de SLAs internos mediante reingeniería de reglas de firewall FortiGate y automatización de atención de incidentes."
             ]
         },
         {
             id: "exp-aguila-analista",
-            puesto: "Especialista de Infraestructura, Redes y Soporte en Manufactura 24/7",
+            puesto: "Especialista de Infraestructura Crítica y Operaciones de Manufactura 24/7",
             empresa: "Aguila Ammunition",
             periodo: "Mayo 2020 – Junio 2022",
             ubicacion: "Ahuatepec, Morelos",
             modalidad: "Entorno Industrial 24/7",
-            resumen: "Aseguramiento de conectividad industrial, segmentación de redes, seguridad perimetral y soporte continuo en planta de producción.",
+            resumen: "Aseguramiento de conectividad industrial, segmentación de redes y soporte a sistemas core de producción continua.",
             responsabilidades: [
-                "Redes Industriales y Seguridad Perimetral: Configuración de switches, micro-segmentación por VLANs, enlaces LAN/WAN, monitoreo TCP/IP y administración de firewalls Fortinet y SonicWall.",
-                "Soporte a Sistemas Misión Crítica en Planta 24/7: Resolución de fallas de red y hardware en líneas de producción de alta demanda, garantizando continuidad operativa.",
-                "Respaldos Cloud y Bases de Datos: Ejecución de respaldos con Carbonite, soporte ERP/BI (Oracle BI Discoverer) y elaboración de reportes técnicos."
+                "Ingeniería de Redes Segmentadas y Seguridad Perimetral: Configuración de switching administrable, micro-segmentación mediante VLANs, monitoreo avanzado TCP/IP y administración de firewalls FortiGate y SonicWall.",
+                "Soporte a Sistemas Misión Crítica en Planta: Garantía de disponibilidad 24/7 en terminales industriales y enlaces de líneas de producción de alta demanda.",
+                "Respaldo Cloud y Soporte ERP/BI: Automatización de respaldos en la nube con Carbonite y administración de consultas y clientes Oracle BI Discoverer para áreas de ingeniería y finanzas."
             ],
             logros: [
-                "Migración y actualización masiva de sistemas operativos en estaciones críticas de manufactura sin interrumpir las líneas de producción.",
-                "Reestructuración del cableado estructurado y segmentación en múltiples naves industriales, eliminando cuellos de botella."
+                "Migración y modernización masiva de sistemas operativos en estaciones críticas de manufactura sin interrumpir las líneas de producción.",
+                "Reestructuración integral de la topología de cableado estructurado en múltiples naves industriales, eliminando cuellos de botella en la red."
             ]
         },
         {
@@ -112,10 +82,10 @@ const PORTFOLIO_DATA = {
             periodo: "Octubre 2018 – Mayo 2020",
             ubicacion: "Ahuatepec, Morelos",
             modalidad: "Presencial",
-            resumen: "Despliegue de telefonía empresarial Cisco VoIP y certificación física de infraestructura de red.",
+            resumen: "Despliegue de comunicaciones unificadas VoIP y certificación física de infraestructura de red.",
             responsabilidades: [
-                "Implementación de telefonía empresarial Cisco VoIP sustituyendo 150 terminales analógicas.",
-                "Certificación de nodos de red, tendido de cableado estructurado y habilitación de enlaces seguros para inventarios y auditorías."
+                "Migración de telefonía analógica hacia arquitectura de comunicaciones unificadas Cisco VoIP, desplegando y configurando 150 terminales IP.",
+                "Certificación de nodos de red, tendido de cableado estructurado y habilitación de enlaces tácticos de alta disponibilidad para auditorías e inventarios."
             ],
             logros: [
                 "Transición limpia de 150 extensiones a telefonía IP Cisco, modernizando la comunicación interna de toda la planta."
@@ -125,49 +95,49 @@ const PORTFOLIO_DATA = {
 
     proyectos: [
         {
-            id: "proj-renovacion-site",
-            destacado: true,
-            titulo: "Migración de Datacenter Híbrido, Redes Meraki & Continuidad DRP/BCP",
-            categoria: "Arquitectura de Infraestructura & Ciberdefensa",
-            resumen: "Renovación completa de servidores físicos/virtuales VMware, segmentación de red Cisco/Meraki, firewalling Fortinet y respaldos Veeam en entorno empresarial sin interrupción operativa.",
-            stack: ["VMware ESXi", "Windows Server & Linux", "Cisco / Meraki", "Fortinet NGFW / VPN", "Veeam Backup DRP", "Site & UPS"],
-            arquitectura: "Topología redundante con hipervisores ESXi, controladores de dominio replicados, políticas de respaldo inmutables 3-2-1 en almacenamiento NAS y firewall perimetral Fortinet con túneles IPsec/ZTNA.",
-            caracteristicas: [
-                "Migración en caliente logrando 0% de afectación a la operación diaria.",
-                "Aislamiento de tráfico crítico mediante VLANs y endurecimiento de servidores.",
-                "Planes de recuperación ante desastres (DRP/BCP) auditables con RTO/RPO optimizados."
-            ],
-            demoUrl: null,
-            repoUrl: null
-        },
-        {
             id: "proj-finanzasmx",
-            destacado: false,
-            titulo: "FinanzasMX — Plataforma Serverless con Seguridad Row-Level (RLS)",
-            categoria: "Arquitectura Cloud Segura & FinTech",
-            resumen: "Aplicación web progresiva diseñada para control financiero y amortización de créditos, implementando aislamiento estricto de datos mediante políticas RLS en PostgreSQL y JWT.",
-            stack: ["PostgreSQL", "Row Level Security (RLS)", "Supabase Auth (JWT)", "JavaScript ES6+", "Tailwind CSS"],
-            arquitectura: "Arquitectura 100% Serverless orientada a seguridad desde la base de datos. Implementa políticas de acceso a nivel de fila (RLS) en PostgreSQL que impiden cualquier lectura o escritura cruzada entre usuarios.",
+            destacado: true,
+            titulo: "FinanzasMX — Plataforma Serverless de Inteligencia Financiera",
+            categoria: "Arquitectura Full-Stack Serverless & FinTech",
+            resumen: "Aplicación web progresiva de grado productivo diseñada para el control estratégico de líneas de crédito, proyección automatizada de fechas de corte/pago, amortización de Meses Sin Intereses (MSI) y optimización de liquidez personal.",
+            stack: ["PostgreSQL", "Supabase Auth", "Row Level Security (RLS)", "JavaScript ES6+ (POO)", "Tailwind CSS", "IA-Assisted Engineering"],
+            arquitectura: "Arquitectura 100% Serverless orientada a eventos y programación orientada a objetos en el cliente. Implementa aislamiento estricto de datos multi-usuario mediante políticas RLS nativas en PostgreSQL y autenticación basada en JWT, eliminando la necesidad de servidores backend tradicionales y garantizando latencia mínima.",
             caracteristicas: [
-                "Seguridad de grado bancario a nivel de fila (RLS) y autenticación basada en tokens JWT.",
-                "Motor de cálculo financiero dinámico para ciclos de facturación y capacidad de liquidez.",
-                "Interfaz analítica responsiva con proyección de flujo mensual."
+                "Motor de cálculo financiero dinámico para ciclos de facturación, fechas límite de pago y capacidad de endeudamiento.",
+                "Seguridad de grado bancario a nivel de fila (RLS) en PostgreSQL que impide el acceso cruzado entre cuentas.",
+                "Interfaz analítica responsiva con proyección de flujo de efectivo mensual."
             ],
             demoUrl: "https://github.com/emmans5917-star",
             repoUrl: "https://github.com/emmans5917-star"
+        },
+        {
+            id: "proj-renovacion-site",
+            destacado: false,
+            titulo: "Modernización de Datacenter Híbrido & Ciberdefensa Zero-Trust",
+            categoria: "Arquitectura de Infraestructura & Ciberseguridad",
+            resumen: "Renovación completa de servidores físicos/virtuales, segmentación de red y despliegue de políticas Zero-Trust en entorno empresarial sin interrupción operativa.",
+            stack: ["VMware ESXi", "Windows Server 2022", "FortiGate SD-WAN", "Veeam Backup", "CrowdStrike Falcon", "Entra ID"],
+            arquitectura: "Topología redundante con hipervisores ESXi, controladores de dominio replicados, políticas de respaldo inmutables 3-2-1 y firewall perimetral con inspección profunda de paquetes y túneles IPsec/ZTNA.",
+            caracteristicas: [
+                "Migración en caliente logrando 0% de afectación a la operación diaria.",
+                "Reducción drástica de superficie de ataque mediante Windows Hardening y EDR.",
+                "Planes de recuperación ante desastres (DRP) auditables con RTO optimizado."
+            ],
+            demoUrl: null,
+            repoUrl: null
         },
         {
             id: "proj-telemetria-cv",
             destacado: false,
             titulo: "Portafolio Multi-Perfil con Motor ATS & Telemetría en Tiempo Real",
             categoria: "Ingeniería Frontend & Cloud Telemetry",
-            resumen: "Sistema de marca personal adaptable dinámicamente por vacante (?ref=empresa), analizador de compatibilidad ATS y rastreo silencioso de engagement.",
+            resumen: "Sistema de marca personal adaptable dinámicamente por vacante (?ref=empresa), rastreo silencioso de engagement de reclutadores mediante IntersectionObserver y panel ejecutivo protegido.",
             stack: ["HTML5 Semántico", "Vanilla JS Modular", "Supabase RPC", "PostgreSQL", "Tailwind CSS"],
-            arquitectura: "Separación estricta entre capa de datos/telemetría (core) y renderizado reactivo (UI). Utiliza funciones PostgreSQL SECURITY DEFINER para telemetría anónima controlada.",
+            arquitectura: "Separación estricta entre capa de datos/telemetría (core) y renderizado reactivo (UI). Utiliza funciones PostgreSQL SECURITY DEFINER para permitir escritura anónima controlada sin exponer permisos de lectura.",
             caracteristicas: [
-                "Adaptación automática de perfil y stack según la empresa (?ref=qvitek / ?ref=hyundai).",
+                "Adaptación profunda de experiencia, métricas y habilidades según el parámetro URL (?ref=).",
                 "Medición real de lectura por sección y bitácora cronológica de eventos.",
-                "Generación limpia de versión imprimible en PDF mediante @media print."
+                "Generación limpia de versión imprimible en PDF mediante hojas de estilo @media print."
             ],
             demoUrl: "#perfil",
             repoUrl: "https://github.com/emmans5917-star"
@@ -177,9 +147,9 @@ const PORTFOLIO_DATA = {
             destacado: false,
             titulo: "Despliegue de Comunicaciones Unificadas Cisco VoIP & Segmentación VLAN",
             categoria: "Telecomunicaciones & Redes Industriales",
-            resumen: "Sustitución de infraestructura telefónica analógica legada por ecosistema VoIP empresarial y reingeniería de red en naves de manufactura 24/7.",
+            resumen: "Sustitución de infraestructura telefónica analógica legada por ecosistema VoIP empresarial y reingeniería de red en naves de manufactura.",
             stack: ["Cisco VoIP", "Switching L2/L3", "VLANs", "QoS", "Cableado Estructurado"],
-            arquitectura: "Segmentación lógica de tráfico de voz y datos mediante VLANs dedicadas y políticas de Calidad de Servicio (QoS) para garantizar continuidad en entornos industriales.",
+            arquitectura: "Segmentación lógica de tráfico de voz y datos mediante VLANs dedicadas y políticas de Calidad de Servicio (QoS) para garantizar claridad de audio en entornos industriales de alta densidad.",
             caracteristicas: [
                 "Despliegue exitoso de 150 terminales IP Cisco.",
                 "Aislamiento de tráfico crítico de manufactura respecto a redes administrativas.",
@@ -199,35 +169,35 @@ const PORTFOLIO_DATA = {
                 "Programación Orientada a Objetos (POO)",
                 "Modelado de Reglas de Negocio",
                 "Arquitectura Modular Desacoplada",
-                "Diseño de Sistemas Resilientes (HA / DRP / BCP)",
+                "Diseño de Sistemas Resilientes (HA / DRP)",
                 "Integración de Sistemas ERP (SAP B1 / Aspel SAE)",
-                "Gestión de Proyectos & Cumplimiento de KPIs / SLAs"
+                "Gobierno TI & Cumplimiento de SLAs"
             ]
         },
         {
-            categoria: "Infraestructura, Redes, Virtualización & Seguridad",
+            categoria: "Ciberseguridad, Redes & Cloud Híbrido",
             icono: "fa-solid fa-shield-halved",
             color: "cyan",
             items: [
-                "VMware (ESXi, vCenter) & Administración de Site / UPS",
-                "Redes LAN/WAN, Switches, APs, VLANs & VoIP (Cisco / Meraki)",
-                "Windows Server (AD, DC, DNS, DHCP, GPO) & Linux (RHEL / Rocky / Kali)",
-                "Firewalls Fortinet (Reglas, VPN IPsec/SSL, SD-WAN) & EDR (CrowdStrike / SentinelOne)",
-                "Respaldos Veeam Backup, Almacenamiento NAS & Planes DRP / BCP",
-                "Fundamentos: Hiperconvergencia Dell VxRail / vSAN, DLP, ISO 27001 & TISAX (Nivel Base)"
+                "FortiGate (SD-WAN, VPN IPsec/SSL, ZTNA)",
+                "EDR Corporativo (CrowdStrike Falcon, SentinelOne)",
+                "VMware ESXi & Windows Server (2016–2022)",
+                "Active Directory, Microsoft Entra ID & Hardening",
+                "Switching L2/L3, VLANs, Cisco Meraki & Ubiquiti",
+                "Veeam Backup & Replication (RPO/RTO)"
             ]
         },
         {
-            categoria: "Backend, Bases de Datos & Cloud Security",
+            categoria: "Backend, Bases de Datos & Serverless",
             icono: "fa-solid fa-database",
             color: "emerald",
             items: [
-                "PostgreSQL & SQL Server (Consultas y Mantenimiento)",
-                "Seguridad a Nivel de Fila (Row Level Security - RLS)",
+                "PostgreSQL & SQL Server (Consultas y Optimización)",
                 "Supabase (BaaS, Auth JWT, RPC Functions)",
-                "Amazon AWS (IAM, VPC, Cómputo y Seguridad Cloud)",
-                "Microsoft 365 Admin & Políticas de Cumplimiento",
-                "Analítica Operativa (Retail Link / Excel Avanzado)"
+                "Seguridad a Nivel de Fila (Row Level Security - RLS)",
+                "APIs RESTful & Arquitectura Cloud-Native",
+                "Microsoft 365 Admin & Automatización",
+                "Analítica Operativa (Retail Link / Power BI)"
             ]
         },
         {
@@ -244,16 +214,16 @@ const PORTFOLIO_DATA = {
             ]
         },
         {
-            categoria: "Gobierno TI, Auditoría & Operaciones NOC/SOC",
-            icono: "fa-solid fa-clipboard-check",
+            categoria: "Ingeniería Asistida por IA & Herramientas",
+            icono: "fa-solid fa-microchip",
             color: "purple",
             items: [
-                "Coordinación NOC / SOC, Root Cause Analysis (RCA) & Reportes",
-                "Documentación Técnica, Metodologías de Pruebas & Auditorías",
-                "Control de Contratos, Garantías & Negociación con Proveedores",
+                "Desarrollo Acelerado & Arquitectura con LLMs",
+                "Prompt Engineering Técnico & Revisión de Código",
+                "Git & Control de Versiones (GitHub)",
                 "ITAM & ITSM (Snipe-IT, GLPI, ManageEngine, ServiceNow)",
-                "Diagnóstico Avanzado de Red (TCP/IP Suite) & Pentesting Web",
-                "Inglés Técnico y Conversacional (B2+) | Francés Básico"
+                "Diagnóstico Avanzado de Red (TCP/IP Suite)",
+                "Inglés Técnico Intermedio | Francés Básico"
             ]
         }
     ],
@@ -373,84 +343,141 @@ const PORTFOLIO_DATA = {
 };
 
 /**
- * APLICAR ADAPTACIÓN DINÁMICA SEGÚN EL PARÁMETRO ?ref=
+ * PERFILES PROFUNDOS POR VACANTE (?ref=clave)
+ * Modifica Hero, Métricas, Proyecto Estrella, Experiencia Laboral y Habilidades Base.
+ */
+const PERFILES_VACANTES = {
+    qvitek: {
+        titulo: "Coordinador de Infraestructura TI, Redes & Seguridad (Entorno Automotriz / 24-7)",
+        subtitulo: "VMware ESXi/vCenter, Redes Cisco/Meraki, Fortinet NGFW/VPN, Veeam DRP/BCP, Administración de Site/UPS & Coordinación NOC/SOC",
+        disponibilidad: "Edición Especializada: Infraestructura Crítica & Proyectos TI • Qvitek",
+        resumen: "Ingeniero en Tecnologías de la Información con +7 años de experiencia liderando proyectos de migración de servidores, redes LAN/WAN/WLAN (Cisco, Meraki, VoIP), virtualización VMware y seguridad perimetral Fortinet en plantas de manufactura continua 24/7. Amplia trayectoria gestionando respaldos críticos con Veeam Backup, pruebas de DRP/BCP, administración de centros de cómputo (Site y UPS), coordinación con equipos NOC/SOC, negociación con proveedores bajo SLAs estrictos y preparación de evidencias para auditorías de seguridad.",
+        metricas: [
+            { valor: "+7 Años", etiqueta: "Infraestructura & Redes 24/7" },
+            { valor: "0 Paros", etiqueta: "En Migraciones de Servidores" },
+            { valor: "VMware + Meraki", etiqueta: "Fortinet & Veeam DRP/BCP" },
+            { valor: "Site & SLAs", etiqueta: "Gestión de Proyectos & NOC/SOC" }
+        ],
+        proyectoEstrellaId: "proj-renovacion-site",
+        experienciaOverrides: {
+            "exp-lavin": {
+                puesto: "Coordinador de Infraestructura TI, Redes, Respaldos y Seguridad Perimetral",
+                resumen: "Diseño y coordinación de proyectos de migración de servidores y puntos de acceso, administración de VMware ESXi, redes Cisco/Meraki, firewalls Fortinet, Veeam Backup y planes DRP/BCP.",
+                responsabilidades: [
+                    "Virtualización y Centros de Cómputo (Site / UPS): Administración de servidores físicos y virtuales Windows y Linux en VMware ESXi, gestión de Active Directory, controladores de dominio (DC), DNS, DHCP y monitoreo integral de cuarto de servidores y sistemas UPS.",
+                    "Respaldos Críticos (Veeam) y Continuidad DRP / BCP: Administración, monitoreo y actualización de políticas de respaldo mediante Veeam Backup & Replication y almacenamiento NAS, ejecutando pruebas periódicas del Plan de Contingencia y DRP/BCP.",
+                    "Redes Cisco / Meraki y Seguridad Perimetral (Fortinet / SOC): Supervisión de switches Meraki, puntos de acceso, VLANs y enlaces LAN/WAN; configuración de reglas de firewall Fortinet, túneles VPN y controles de seguridad endpoint junto con equipos de monitoreo.",
+                    "Gestión de Incidentes, Proveedores y Auditorías TI: Coordinación de atención a incidentes con proveedores bajo SLAs estrictos, gestión de proyectos y cambios de infraestructura, control de inventarios (Snipe-IT) y preparación de evidencias para auditorías.",
+                    "Continuidad de Bases de Datos y ERP: Supervisión de disponibilidad y mantenimiento de bases de datos SQL para SAP Business One."
+                ]
+            }
+        },
+        habilidadesConocimientosBase: {
+            categoria: "Infraestructura Avanzada & Cumplimiento (Nivel Base / Fundamentos)",
+            icono: "fa-solid fa-layer-group",
+            items: [
+                "Hiperconvergencia (HCI): Arquitectura Dell VxRail Manager y almacenamiento vSAN / SAN (Conocimientos Base)",
+                "Seguridad de Datos: Controles de prevención de pérdida de datos (DLP) en Fortinet (Conocimientos Base)",
+                "Normativas y Auditoría Automotriz: Marcos de control ISO 27001 y estándares TISAX (Fundamentos)",
+                "Inglés Técnico y Conversacional (B2+) para coordinación con equipos globales"
+            ]
+        },
+        ordenHabilidades: [1, 4, 0, 2, 3]
+    },
+
+    hyundai: {
+        titulo: "IT Security Sr. Specialist & Network Security Architect",
+        subtitulo: "Ciberdefensa Perimetral (FortiGate/EDR), Gestión de Incidentes (RCA / SLAs), Windows/Linux Hardening & Continuidad Industrial 24/7",
+        disponibilidad: "Edición Ejecutiva: IT Security & Network Operations • Hyundai Autoever",
+        resumen: "Ingeniero en Tecnologías de la Información con +7 años de experiencia asegurando infraestructuras críticas, redes corporativas y entornos de manufactura continua 24/7. Especializado en administración y actualización de soluciones de seguridad (FortiGate NGFW, SD-WAN, VPN IPsec/SSL, ZTNA, CrowdStrike Falcon, SentinelOne), gobierno de accesos (Active Directory / Entra ID), análisis de causa raíz (RCA), documentación para Security Assessments, control de contratos/garantías de seguridad y cumplimiento estricto de SLAs bajo entornos híbridos Windows Server y Linux.",
+        metricas: [
+            { valor: "+7 Años", etiqueta: "Seguridad & Redes Críticas" },
+            { valor: "NSE 1-3", etiqueta: "FortiGate NGFW + ZTNA" },
+            { valor: "EDR + Hardening", etiqueta: "CrowdStrike & SentinelOne" },
+            { valor: "RCA & SLAs", etiqueta: "Security Assessments" }
+        ],
+        proyectoEstrellaId: "proj-renovacion-site",
+        experienciaOverrides: {
+            "exp-lavin": {
+                puesto: "Coordinador de Seguridad TI, Ciberdefensa y Operaciones de Red",
+                resumen: "Administración y actualización de soluciones de seguridad perimetral y endpoint, gobierno de accesos, análisis de causa raíz (RCA) y documentación para Security Assessments.",
+                responsabilidades: [
+                    "Gestión y Actualización de Soluciones de Seguridad: Administración, monitoreo y upgrade de firewalls FortiGate (NGFW, SD-WAN, VPN IPsec/SSL, ZTNA) y plataformas EDR (CrowdStrike Falcon, SentinelOne) para protección continua de activos.",
+                    "Control de Accesos y Endurecimiento de SO (Windows / Linux): Supervisión de accesos de usuarios a la red mediante Active Directory, Microsoft Entra ID y GPO; aplicación de Windows Hardening y administración en entornos Linux.",
+                    "Atención a Incidentes de Seguridad, RCA y SLAs: Resolución de fallas de seguridad bajo SLAs estrictos, elaborando reportes detallados con Root Cause Analysis (RCA), línea de tiempo y contramedidas para dirección.",
+                    "Documentación, Políticas y Contratos de Seguridad: Ejecución de checklists diarios, desarrollo de políticas y procedimientos, levantamiento de evidencias para Security Assessments y control de contratos y garantías con fabricantes."
+                ]
+            }
+        },
+        habilidadesConocimientosBase: {
+            categoria: "Seguridad Ofensiva & Linux Enterprise (Nivel Base / Intermedio)",
+            icono: "fa-solid fa-terminal",
+            items: [
+                "Administración Linux (RHEL / Rocky / Kali): Gestión de servicios systemd, firewalld, análisis de logs (/var/log) y SSH",
+                "Auditoría de Vulnerabilidades & Pentesting Web (OWASP — Certificación Udemy)",
+                "Cumplimiento Normativo & Gestión de Riesgos (Certificación G DATA CyberDefense AG — GDPR / BYOD)",
+                "Inglés Avanzado / Profesional (B2+) para reportes ejecutivos y soporte a Headquarter"
+            ]
+        },
+        ordenHabilidades: [1, 4, 0, 2, 3]
+    }
+};
+
+/**
+ * APLICAR ADAPTACIÓN PROFUNDA SEGÚN EL PARÁMETRO ?ref=
  */
 (function aplicarPerfilDinamico() {
     const params = new URLSearchParams(window.location.search);
     const refRaw = (params.get('ref') || '').toLowerCase().trim();
 
     const claveMatch = Object.keys(PERFILES_VACANTES).find(
-        key => key !== 'default' && refRaw.includes(key)
+        key => refRaw.includes(key)
     );
 
     if (claveMatch) {
-        const perfilAdaptado = PERFILES_VACANTES[claveMatch];
-        PORTFOLIO_DATA.perfil.titulo = perfilAdaptado.titulo;
-        PORTFOLIO_DATA.perfil.subtitulo = perfilAdaptado.subtitulo;
-        PORTFOLIO_DATA.perfil.disponibilidad = perfilAdaptado.disponibilidad;
-        PORTFOLIO_DATA.perfil.resumen = perfilAdaptado.resumen;
+        const cfg = PERFILES_VACANTES[claveMatch];
 
-        if (Array.isArray(perfilAdaptado.ordenHabilidades)) {
-            PORTFOLIO_DATA.habilidades = perfilAdaptado.ordenHabilidades
+        // 1. Adaptar Hero y Métricas
+        PORTFOLIO_DATA.perfil.titulo = cfg.titulo;
+        PORTFOLIO_DATA.perfil.subtitulo = cfg.subtitulo;
+        PORTFOLIO_DATA.perfil.disponibilidad = cfg.disponibilidad;
+        PORTFOLIO_DATA.perfil.resumen = cfg.resumen;
+        if (cfg.metricas) PORTFOLIO_DATA.perfil.metricas = cfg.metricas;
+
+        // 2. Cambiar Proyecto Estrella destacado
+        if (cfg.proyectoEstrellaId) {
+            PORTFOLIO_DATA.proyectos.forEach(p => {
+                p.destacado = (p.id === cfg.proyectoEstrellaId);
+            });
+            // Mover el proyecto estrella al inicio de la lista
+            PORTFOLIO_DATA.proyectos.sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+        }
+
+        // 3. Adaptar puestos, resúmenes y viñetas de Experiencia Laboral
+        if (cfg.experienciaOverrides) {
+            PORTFOLIO_DATA.experiencia.forEach(exp => {
+                if (cfg.experienciaOverrides[exp.id]) {
+                    Object.assign(exp, cfg.experienciaOverrides[exp.id]);
+                }
+            });
+        }
+
+        // 4. Reordenar Habilidades e insertar tarjeta de Conocimientos Base / Fundamentos
+        if (Array.isArray(cfg.ordenHabilidades)) {
+            PORTFOLIO_DATA.habilidades = cfg.ordenHabilidades
                 .map(idx => PORTFOLIO_DATA.habilidades[idx])
                 .filter(Boolean);
         }
-
-        if (Array.isArray(perfilAdaptado.habilidadesExtra) && perfilAdaptado.habilidadesExtra.length > 0) {
-            PORTFOLIO_DATA.habilidades[0].items.push(...perfilAdaptado.habilidadesExtra);
+        if (cfg.habilidadesConocimientosBase) {
+            PORTFOLIO_DATA.habilidades.splice(1, 0, {
+                categoria: cfg.habilidadesConocimientosBase.categoria,
+                icono: cfg.habilidadesConocimientosBase.icono,
+                color: "amber",
+                items: cfg.habilidadesConocimientosBase.items
+            });
         }
     }
 })();
-
-/**
- * MOTOR DE COMPATIBILIDAD ATS (Analizador de Ofertas Laborales vs CV)
- */
-class ATSCompatibilityEngine {
-    constructor(portfolioData) {
-        this.data = portfolioData;
-        // Catálogo técnico de detección ATS
-        this.diccionarioTecnico = [
-            "VMware", "ESXi", "vCenter", "VxRail", "vSAN", "HCI", "Hiperconvergente",
-            "Windows Server", "Linux", "Red Hat", "Rocky", "Active Directory", "Entra ID",
-            "DNS", "DHCP", "GPO", "Controladores de Dominio", "Fortinet", "FortiGate",
-            "VPN", "DLP", "SD-WAN", "ZTNA", "Cisco", "Meraki", "VLAN", "VoIP", "LAN", "WAN",
-            "Veeam", "Backup", "NAS", "SAN", "DRP", "BCP", "SLA", "KPI", "NOC", "SOC",
-            "ISO 27001", "TISAX", "UPS", "Site", "CrowdStrike", "SentinelOne", "EDR",
-            "PostgreSQL", "SQL", "AWS", "PowerShell", "Ansible", "SAP"
-        ];
-    }
-
-    analizarVacante(textoOferta) {
-        const textoLower = textoOferta.toLowerCase();
-        const perfilTextoCompleto = JSON.stringify(this.data).toLowerCase();
-
-        const requeridas = this.diccionarioTecnico.filter(tech =>
-            textoLower.includes(tech.toLowerCase())
-        );
-
-        const presentes = [];
-        const faltantes = [];
-
-        requeridas.forEach(tech => {
-            if (perfilTextoCompleto.includes(tech.toLowerCase())) {
-                presentes.push(tech);
-            } else {
-                faltantes.push(tech);
-            }
-        });
-
-        const score = requeridas.length > 0
-            ? Math.round((presentes.length / requeridas.length) * 100)
-            : 85;
-
-        return {
-            score,
-            totalDetectadas: requeridas.length,
-            presentes,
-            faltantes
-        };
-    }
-}
 
 /**
  * MOTOR DE TELEMETRÍA SILENCIOSA (SUPABASE)
@@ -627,10 +654,8 @@ class AdminAnalyticsService {
     }
 }
 
-// Instancias globales disponibles para portfolio-ui.js
 window.portfolioCore = {
     data: PORTFOLIO_DATA,
-    ats: new ATSCompatibilityEngine(PORTFOLIO_DATA),
     telemetry: new TelemetryEngine(),
     admin: new AdminAnalyticsService()
 };

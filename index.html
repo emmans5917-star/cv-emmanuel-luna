@@ -40,7 +40,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-        /* Estilos personalizados y optimización de impresión PDF */
         .glass-nav {
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -58,14 +57,14 @@
             body {
                 background: #ffffff !important;
                 color: #0f172a !important;
-                font-size: 11pt !important;
+                font-size: 10.5pt !important;
             }
             .no-print, nav, footer, #admin-modal, #detail-modal, #toast-container {
                 display: none !important;
             }
             section {
-                padding-top: 1rem !important;
-                padding-bottom: 1rem !important;
+                padding-top: 0.85rem !important;
+                padding-bottom: 0.85rem !important;
                 page-break-inside: avoid;
             }
             .print-shadow-none {
@@ -112,37 +111,32 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- 1. HERO / PERFIL PROFESIONAL -->
         <section id="perfil" data-section="Perfil" class="py-12 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
             <div id="hero-container"></div>
         </section>
 
-        <!-- 2. EXPERIENCIA LABORAL -->
         <section id="experiencia" data-section="Experiencia" class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
                 <div>
                     <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Historial Operativo & Liderazgo</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Experiencia Profesional</h2>
                 </div>
-                <p class="text-sm text-slate-500 dark:text-slate-400">+6 años garantizando continuidad operativa 24/7 y transformación tecnológica.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">+7 años garantizando continuidad operativa 24/7 y transformación tecnológica.</p>
             </div>
             <div id="experience-container" class="relative timeline-line space-y-8 pl-2"></div>
         </section>
 
-        <!-- 3. PROYECTOS DESTACADOS (CASOS DE ESTUDIO) -->
         <section id="proyectos" data-section="Proyectos" class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
                 <div>
                     <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Arquitectura & Implementación</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Casos de Estudio & Proyectos</h2>
                 </div>
-                <p class="text-sm text-slate-500 dark:text-slate-400">Ingeniería de software serverless, modernización de sites y despliegue crítico.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Infraestructura crítica, modernización de sites y soluciones cloud.</p>
             </div>
             <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
         </section>
 
-        <!-- 4. HABILIDADES TÉCNICAS Y METODOLÓGICAS -->
         <section id="habilidades" data-section="Habilidades" class="py-14 md:py-20 border-b border-slate-200 dark:border-slate-800/80">
             <div class="mb-10">
                 <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Dominio Tecnológico</span>
@@ -151,19 +145,16 @@
             <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- 5. CERTIFICADOS Y FORMACIÓN -->
         <section id="certificados" data-section="Certificados" class="py-14 md:py-20">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
                     <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-cyan-400 font-semibold">Validación Académica & Técnica</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Formación y Credenciales</h2>
                 </div>
-                <!-- Filtros dinámicos -->
                 <div id="cert-filters" class="flex flex-wrap gap-2 no-print"></div>
             </div>
             <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
-
     </main>
 
     <!-- PIE DE PÁGINA -->
@@ -171,21 +162,21 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
                 <span>© <span id="current-year"></span> Emmanuel Luna Yáñez.</span>
-                <span class="hidden sm:inline">• Arquitectura Serverless & Cloud Telemetry.</span>
+                <span class="hidden sm:inline">• Arquitectura Serverless & ATS Engine.</span>
             </div>
             <div class="flex items-center gap-4">
                 <span id="tracking-badge" class="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     Sesión Activa
                 </span>
-                <button id="btn-open-admin" title="Panel de Analítica Privado" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <button id="btn-open-admin" title="Panel de Analítica y Motor ATS" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <i class="fa-solid fa-lock text-xs"></i>
                 </button>
             </div>
         </div>
     </footer>
 
-    <!-- MODAL DE DETALLES (PROYECTOS / CERTIFICADOS) -->
+    <!-- MODAL DE DETALLES -->
     <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 no-print">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
@@ -198,18 +189,18 @@
         </div>
     </div>
 
-    <!-- MODAL PANEL DE ANALÍTICA PRIVADO (MODO ADMIN) -->
+    <!-- MODAL PANEL PRIVADO (TELEMETRÍA + COMPARADOR ATS) -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 no-print">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
             <!-- Header Admin -->
-            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 bg-white dark:bg-slate-900 z-10">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
-                        <i class="fa-solid fa-chart-line"></i>
+                        <i class="fa-solid fa-robot"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-base sm:text-lg">Centro de Telemetría & Analítica de Reclutadores</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Acceso restringido vía Supabase Auth + RLS</p>
+                        <h3 class="font-bold text-base sm:text-lg">Centro de Control: Telemetría & Comparador ATS</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Analítica de reclutadores y adaptación automática de perfil</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -230,7 +221,7 @@
                             <i class="fa-solid fa-shield-halved text-xl"></i>
                         </div>
                         <h4 class="font-bold text-lg">Autenticación de Administrador</h4>
-                        <p class="text-xs text-slate-500 mt-1">Inicia sesión para consultar métricas de visitas y generar enlaces.</p>
+                        <p class="text-xs text-slate-500 mt-1">Inicia sesión para gestionar analíticas y adaptar tu CV a vacantes.</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Correo Electrónico</label>
@@ -247,67 +238,125 @@
                 </form>
             </div>
 
-            <!-- Vista Dashboard Admin -->
+            <!-- Vista Dashboard Admin con Pestañas -->
             <div id="admin-dashboard-view" class="hidden p-5 sm:p-6 space-y-6">
-                <!-- Generador de Enlaces Personalizados -->
-                <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-blue-600/10 via-cyan-500/10 to-transparent border border-blue-500/20">
-                    <h4 class="text-sm font-bold flex items-center gap-2 text-blue-700 dark:text-cyan-300 mb-2">
-                        <i class="fa-solid fa-link"></i> Generador de Enlaces Rastreados para Vacantes
-                    </h4>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <input type="text" id="ref-generator-input" placeholder="Ej. google, bbva, amazon, reclutador_ana" class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-                        <button id="btn-copy-ref-link" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
-                            <i class="fa-regular fa-copy"></i> Copiar Enlace
-                        </button>
-                    </div>
-                    <p id="generated-link-preview" class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-2 truncate"></p>
+                <!-- Navegación de Pestañas -->
+                <div class="flex border-b border-slate-200 dark:border-slate-800 gap-4">
+                    <button id="tab-btn-ats" class="pb-2.5 text-sm font-bold border-b-2 border-blue-600 text-blue-600 dark:text-cyan-400 dark:border-cyan-400 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Comparador ATS & Adaptador CV
+                    </button>
+                    <button id="tab-btn-telemetry" class="pb-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition">
+                        <i class="fa-solid fa-chart-line mr-1.5"></i> Analítica de Visitas
+                    </button>
                 </div>
 
-                <!-- KPIs Principales -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis"></div>
+                <!-- PESTAÑA 1: COMPARADOR ATS & ADAPTADOR DE CV -->
+                <div id="tab-content-ats" class="space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Columna Entrada de Vacante -->
+                        <div class="lg:col-span-6 space-y-3">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Empresa / Vacante</label>
+                                    <input type="text" id="ats-company-name" placeholder="Ej. Qvitek, Hyundai, Oracle" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Identificador (?ref=)</label>
+                                    <input type="text" id="ats-ref-slug" placeholder="ej. qvitek" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
 
-                <!-- Grid de Analíticas -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Visitas por Reclutador / Empresa -->
-                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-                        <div class="flex items-center justify-between mb-3">
-                            <h4 class="font-bold text-sm">Visitas por Reclutador / Empresa (ref)</h4>
-                            <button id="btn-refresh-analytics" class="text-xs text-blue-600 dark:text-cyan-400 hover:underline">
-                                <i class="fa-solid fa-rotate-right"></i> Actualizar
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pega aquí la descripción completa de la vacante</label>
+                                <textarea id="ats-job-description" rows="8" placeholder="Pega los requisitos, responsabilidades y tecnologías que solicita la oferta laboral..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs leading-relaxed outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+
+                            <button id="btn-run-ats" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-sm shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i> Analizar Compatibilidad y Generar Perfil
                             </button>
                         </div>
-                        <div id="admin-refs-table" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+
+                        <!-- Columna Resultados ATS y Vista Previa -->
+                        <div class="lg:col-span-6 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex flex-col justify-between space-y-4">
+                            <div id="ats-result-panel" class="space-y-4">
+                                <div class="text-center py-8 text-slate-400 text-xs">
+                                    <i class="fa-solid fa-file-contract text-3xl mb-2 opacity-50"></i>
+                                    <p>Pega una vacante a la izquierda para calcular tu porcentaje de compatibilidad ATS, detectar brechas técnicas y adaptar todo tu CV automáticamente.</p>
+                                </div>
+                            </div>
+
+                            <div id="ats-actions-bar" class="hidden pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2.5">
+                                <button id="btn-save-publish-ats" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Guardar en Supabase, Aplicar al CV y Copiar Enlace
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Secciones Más Leídas -->
-                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-                        <h4 class="font-bold text-sm mb-3">Interés por Sección (IntersectionObserver)</h4>
-                        <div id="admin-sections-chart" class="space-y-3 text-xs"></div>
+                    <!-- Perfiles Guardados en Supabase -->
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Ediciones de CV Publicadas y Activas</h4>
+                        <div id="saved-profiles-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
                     </div>
                 </div>
 
-                <!-- Historial Cronológico de Eventos -->
-                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-                    <h4 class="font-bold text-sm mb-3">Bitácora Cronológica de Interacciones</h4>
-                    <div class="overflow-x-auto max-h-72 overflow-y-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
-                                    <th class="py-2 px-3">Fecha / Hora</th>
-                                    <th class="py-2 px-3">Origen (ref)</th>
-                                    <th class="py-2 px-3">Acción</th>
-                                    <th class="py-2 px-3">Detalle</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-events-tbody" class="divide-y divide-slate-200/60 dark:divide-slate-800"></tbody>
-                        </table>
+                <!-- PESTAÑA 2: TELEMETRÍA Y ANALÍTICA -->
+                <div id="tab-content-telemetry" class="hidden space-y-6">
+                    <!-- Generador Rápido de Enlaces -->
+                    <div class="p-4 rounded-xl bg-gradient-to-r from-blue-600/10 via-cyan-500/10 to-transparent border border-blue-500/20">
+                        <h4 class="text-sm font-bold flex items-center gap-2 text-blue-700 dark:text-cyan-300 mb-2">
+                            <i class="fa-solid fa-link"></i> Generador Rápido de Enlaces Rastreados
+                        </h4>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="ref-generator-input" placeholder="Ej. google, bbva, qvitek, hyundai" class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                            <button id="btn-copy-ref-link" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                <i class="fa-regular fa-copy"></i> Copiar Enlace
+                            </button>
+                        </div>
+                        <p id="generated-link-preview" class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-2 truncate"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-sm">Visitas por Reclutador / Empresa (ref)</h4>
+                                <button id="btn-refresh-analytics" class="text-xs text-blue-600 dark:text-cyan-400 hover:underline">
+                                    <i class="fa-solid fa-rotate-right"></i> Actualizar
+                                </button>
+                            </div>
+                            <div id="admin-refs-table" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                            <h4 class="font-bold text-sm mb-3">Interés por Sección (IntersectionObserver)</h4>
+                            <div id="admin-sections-chart" class="space-y-3 text-xs"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                        <h4 class="font-bold text-sm mb-3">Bitácora Cronológica de Interacciones</h4>
+                        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+                                        <th class="py-2 px-3">Fecha / Hora</th>
+                                        <th class="py-2 px-3">Origen (ref)</th>
+                                        <th class="py-2 px-3">Acción</th>
+                                        <th class="py-2 px-3">Detalle</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-events-tbody" class="divide-y divide-slate-200/60 dark:divide-slate-800"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+    <!-- TOASTS -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 no-print"></div>
 
     <!-- SCRIPTS MODULARES -->

@@ -382,7 +382,7 @@ class ATSCompatibilityEngine {
         ];
     }
 
-    analizarYGenerarPerfil(empresa, slug, textoOferta) {
+analizarYGenerarPerfil(empresa, slug, textoOferta) {
         const lower = textoOferta.toLowerCase();
         const presentes = [];
         const faltantes = [];
@@ -400,24 +400,41 @@ class ATSCompatibilityEngine {
         });
 
         const total = presentes.length + faltantes.length;
-        // Ponderar: las que ya dominas valen 100%, las faltantes cuentan como cobertura parcial al agregarlas en nivel base
         const score = total > 0
             ? Math.min(98, Math.round(((presentes.length + (faltantes.length * 0.45)) / total) * 100))
             : 88;
 
-        // Detectar enfoque principal de la vacante
         const esSeguridad = (lower.includes('security') || lower.includes('seguridad') || lower.includes('soc') || lower.includes('fortinet')) && !lower.includes('meraki');
         const esDesarrollo = lower.includes('developer') || lower.includes('desarrollador') || lower.includes('fullstack') || lower.includes('postgresql');
 
-        let tituloGenerado = `Coordinador de Infraestructura TI, Redes & Seguridad (${empresa})`;
+        // Títulos 100% naturales sin mencionar la empresa objetivo
+        let tituloGenerado = "Coordinador de Infraestructura TI, Redes & Seguridad";
         let proyectoEstrellaId = "proj-renovacion-site";
+        let metricasNaturales = [
+            { valor: "+7 Años", etiqueta: "Infraestructura & Redes 24/7" },
+            { valor: "0 Paros", etiqueta: "En Migraciones Críticas" },
+            { valor: "VMware + FortiGate", etiqueta: "Redes & Ciberdefensa" },
+            { valor: "SLAs & DRP", etiqueta: "Continuidad Operativa" }
+        ];
 
         if (esDesarrollo) {
-            tituloGenerado = `Full-Stack Serverless Architect & Cloud Security Engineer (${empresa})`;
+            tituloGenerado = "Full-Stack Serverless Architect & Cloud Security Engineer";
             proyectoEstrellaId = "proj-finanzasmx";
+            metricasNaturales = [
+                { valor: "+7 Años", etiqueta: "Ingeniería TI & Arquitectura" },
+                { valor: "PostgreSQL", etiqueta: "Seguridad RLS & JWT" },
+                { valor: "Serverless", etiqueta: "Desarrollo Web & IA" },
+                { valor: "0 Paros", etiqueta: "Despliegues Críticos" }
+            ];
         } else if (esSeguridad) {
-            tituloGenerado = `IT Security Sr. Specialist & Network Security Architect (${empresa})`;
+            tituloGenerado = "IT Security Sr. Specialist & Network Security Architect";
             proyectoEstrellaId = "proj-renovacion-site";
+            metricasNaturales = [
+                { valor: "+7 Años", etiqueta: "Seguridad & Redes 24/7" },
+                { valor: "NSE 1-3", etiqueta: "FortiGate NGFW & VPN" },
+                { valor: "EDR + Hardening", etiqueta: "CrowdStrike & SentinelOne" },
+                { valor: "RCA & SLAs", etiqueta: "Gobierno & Continuidad" }
+            ];
         }
 
         const topKeywords = presentes.slice(0, 6).map(p => p.label.split('(')[0].trim()).join(', ');
@@ -425,39 +442,32 @@ class ATSCompatibilityEngine {
             ? `Especialista en ${topKeywords} • Continuidad Operativa 24/7`
             : "VMware ESXi, Redes Cisco/Meraki, Fortinet NGFW, Veeam DRP/BCP & Gobierno TI";
 
-        const resumenGenerado = `Ingeniero en Tecnologías de la Información con +7 años de trayectoria liderando operaciones críticas 24/7, alineado a los requerimientos de ${empresa}. Experiencia comprobada en ${topKeywords || 'infraestructura híbrida, redes segmentadas, ciberseguridad perimetral y continuidad operativa'}, gestión de proyectos tecnológicos, análisis de causa raíz (RCA), cumplimiento estricto de SLAs y coordinación con proveedores y equipos especializados.`;
+        const resumenGenerado = `Ingeniero en Tecnologías de la Información con más de 7 años de trayectoria liderando operaciones críticas de misión empresarial y manufactura continua 24/7. Experiencia comprobada en ${topKeywords || 'infraestructura híbrida, redes segmentadas, ciberseguridad perimetral y continuidad operativa'}, gestión de proyectos tecnológicos, análisis de causa raíz (RCA), cumplimiento estricto de SLAs y coordinación con proveedores y equipos especializados.`;
 
-        // Construir habilidades base (las que pide la vacante y el usuario maneja a nivel fundamentos)
-        const habilidadesBase = faltantes.map(f => `${f.label} — Nivel Base / Fundamentos`);
+        const habilidadesBase = faltantes.map(f => `${f.label} (Fundamentos / Nivel Base)`);
 
-        // Reescribir dinámicamente el puesto principal para reflejar palabras clave de la vacante
         const experienciaOverrides = {
             "exp-lavin": {
                 puesto: tituloGenerado,
-                resumen: `Liderazgo integral de operaciones TI, arquitectura de red, ciberseguridad y continuidad operativa enfocado en estándares corporativos (${empresa}).`,
+                resumen: "Liderazgo integral de operaciones TI, arquitectura de red, ciberseguridad perimetral y continuidad operativa en entornos empresariales.",
                 responsabilidades: [
-                    `Arquitectura y Operación Core: Administración de servidores físicos y virtuales (VMware ESXi, Windows Server, Linux), gobierno de identidades (Active Directory, Entra ID, DNS, DHCP) y supervisión de Site / UPS.`,
-                    `Seguridad Perimetral y Redes: Gestión de firewalls Fortinet (reglas, VPN IPsec/SSL, SD-WAN), redes Cisco/Meraki, VLANs y protección EDR (CrowdStrike Falcon, SentinelOne).`,
-                    `Continuidad de Negocio (Veeam DRP / BCP): Ejecución y monitoreo de respaldos empresariales, almacenamiento NAS y pruebas periódicas de recuperación ante desastres.`,
-                    `Gestión de Incidentes, SLAs y Auditorías: Atención de incidencias bajo SLAs estrictos, análisis de causa raíz (RCA), coordinación con proveedores y levantamiento de evidencias técnicas.`
+                    "Arquitectura y Operación Core: Administración de servidores físicos y virtuales (VMware ESXi, Windows Server, Linux), gobierno de identidades (Active Directory, Entra ID, DNS, DHCP) y supervisión de Site / UPS.",
+                    "Seguridad Perimetral y Redes: Gestión de firewalls Fortinet (reglas, VPN IPsec/SSL, SD-WAN), redes Cisco/Meraki, VLANs y protección EDR (CrowdStrike Falcon, SentinelOne).",
+                    "Continuidad de Negocio (Veeam DRP / BCP): Ejecución y monitoreo de respaldos empresariales, almacenamiento NAS y pruebas periódicas de recuperación ante desastres.",
+                    "Gestión de Incidentes, SLAs y Auditorías: Atención de incidencias bajo SLAs estrictos, análisis de causa raíz (RCA), coordinación con proveedores y levantamiento de evidencias técnicas."
                 ]
             }
         };
 
         return {
             slug: slug || empresa.toLowerCase().replace(/[^a-z0-9]/g, '_'),
-            empresa,
-            score_ats: score,
+            empresa, // Solo se usa internamente en tu panel admin, nunca se muestra al reclutador
+            score_ats: score, // Solo visible en tu panel admin
             titulo: tituloGenerado,
             subtitulo: subtituloGenerado,
-            disponibilidad: `Edición Optimizada ATS (${score}% Match) • ${empresa}`,
+            disponibilidad: "Disponible para roles de Liderazgo Técnico, Seguridad & Arquitectura TI",
             resumen: resumenGenerado,
-            metricas: [
-                { valor: `${score}% ATS`, etiqueta: `Compatibilidad ${empresa}` },
-                { valor: "+7 Años", etiqueta: "Operación Crítica 24/7" },
-                { valor: "0 Paros", etiqueta: "Migraciones & Proyectos" },
-                { valor: "SLAs & DRP", etiqueta: "Seguridad & Continuidad" }
-            ],
+            metricas: metricasNaturales,
             proyecto_estrella_id: proyectoEstrellaId,
             experiencia_overrides: experienciaOverrides,
             habilidades_base: habilidadesBase,
@@ -539,7 +549,7 @@ class PortfolioManager {
 
         if (Array.isArray(cfg.habilidades_base) && cfg.habilidades_base.length > 0) {
             this.data.habilidades.splice(1, 0, {
-                categoria: `Conocimientos Base & Marcos Solicitados (${cfg.empresa})`,
+                categoria: "Automatización, Marcos & Tecnologías Complementarias",
                 icono: "fa-solid fa-layer-group",
                 items: cfg.habilidades_base
             });

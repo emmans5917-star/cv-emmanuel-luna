@@ -1,23 +1,24 @@
 /**
  * portfolio-ui.js
- * Renderizado de Interfaz, Interacciones de Usuario, Modales, Modo Oscuro y Panel Admin.
+ * Renderizado Reactivo, Comparador ATS Interactivo, Modales y Analítica de Visitas.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-    const { data, telemetry, admin } = window.portfolioCore;
+let ultimoPerfilATSGenerado = null;
 
-    // 1. Inicializar Tema (Oscuro / Claro) y Año
+document.addEventListener('DOMContentLoaded', async () => {
+    const { manager, telemetry } = window.portfolioCore;
+
+    // 1. Inicializar Tema y Año
     initTheme();
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    // 2. Renderizar Secciones Públicas del Portafolio
-    renderHero(data.perfil);
-    renderExperience(data.experiencia);
-    renderProjects(data.proyectos);
-    renderSkills(data.habilidades);
-    renderCertificates(data.certificados, 'Todas');
+    // 2. Cargar perfil dinámico desde Supabase si viene ?ref=empresa
+    await manager.inicializarPerfilDesdeURL();
 
-    // 3. Iniciar Telemetría Silenciosa
+    // 3. Renderizar Portafolio Completo
+    renderFullPortfolio();
+
+    // 4. Iniciar Telemetría Silenciosa
     telemetry.iniciar();
     if (telemetry.ref !== 'Organico / Directo') {
         const badge = document.getElementById('tracking-badge');
@@ -26,19 +27,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 4. Configurar Eventos Globales y Modales
+    // 5. Configurar Eventos y Panel Admin / ATS
     setupGlobalEvents();
-    setupAdminPanel();
+    setupAdminAndATSPanel();
 
-    // Abrir panel admin automáticamente si ?admin=true está en la URL
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('admin') === 'true') {
         openAdminModal();
     }
 });
 
+function renderFullPortfolio() {
+    const { data } = window.portfolioCore.manager;
+    renderHero(data.perfil);
+    renderExperience(data.experiencia);
+    renderProjects(data.proyectos);
+    renderSkills(data.habilidades);
+    renderCertificates(data.certificados, 'Todas');
+}
+
 /* ============================================================================
-   FUNCIONES DE RENDERIZADO DE SECCIONES
+   RENDERIZADO DE SECCIONES PÚBLICAS
    ============================================================================ */
 
 function renderHero(perfil) {
@@ -58,7 +67,10 @@ function renderHero(perfil) {
                     <p class="text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500 mt-2">
                         ${escapeHtml(perfil.titulo)}
                     </p>
-                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
+                    <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-1.5">
+                        ${escapeHtml(perfil.subtitulo)}
+                    </p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-2">
                         <i class="fa-solid fa-location-dot text-blue-600 dark:text-cyan-400"></i>
                         ${escapeHtml(perfil.ubicacion)}
                     </p>
@@ -68,7 +80,6 @@ function renderHero(perfil) {
                     ${escapeHtml(perfil.resumen)}
                 </p>
 
-                <!-- Botones de Acción y Contacto -->
                 <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
                     <a href="mailto:${escapeHtml(perfil.contacto.email)}" data-track="clic_contacto" data-detail="Email Directo"
                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition">
@@ -88,13 +99,11 @@ function renderHero(perfil) {
                     </button>
                 </div>
 
-                <!-- Datos de contacto visibles solo al imprimir PDF -->
                 <div class="hidden print:block text-xs text-slate-600 pt-2 border-t border-slate-300">
                     <strong>Contacto Directo:</strong> ${escapeHtml(perfil.contacto.email)} | Tel: ${escapeHtml(perfil.contacto.telefono)} | ${escapeHtml(perfil.contacto.linkedin)}
                 </div>
             </div>
 
-            <!-- Tarjeta de Métricas Clave -->
             <div class="lg:col-span-4">
                 <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none print-shadow-none space-y-5">
                     <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -117,7 +126,6 @@ function renderHero(perfil) {
             </div>
         </div>
     `;
-
     document.getElementById('hero-print-btn')?.addEventListener('click', triggerPrintCV);
 }
 
@@ -125,7 +133,6 @@ function renderExperience(experiencias) {
     const container = document.getElementById('experience-container');
     container.innerHTML = experiencias.map((exp, index) => `
         <div class="relative pl-10">
-            <!-- Nodo de la línea de tiempo -->
             <div class="absolute left-0 top-1.5 w-10 h-10 rounded-xl ${index === 0 ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' : 'bg-white dark:bg-slate-900 border-2 border-blue-600/40 text-blue-600 dark:text-cyan-400'} flex items-center justify-center z-10">
                 <i class="fa-solid ${index === 0 ? 'fa-shield-halved' : 'fa-network-wired'} text-sm"></i>
             </div>
@@ -140,11 +147,9 @@ function renderExperience(experiencias) {
                             <span class="text-slate-500 dark:text-slate-400 font-normal">${escapeHtml(exp.ubicacion)}</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 self-start md:self-center">
-                        <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                            ${escapeHtml(exp.periodo)}
-                        </span>
-                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 self-start md:self-center">
+                        ${escapeHtml(exp.periodo)}
+                    </span>
                 </div>
 
                 <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 italic">${escapeHtml(exp.resumen)}</p>
@@ -158,7 +163,6 @@ function renderExperience(experiencias) {
                     `).join('')}
                 </ul>
 
-                <!-- Logros Clave -->
                 <div class="p-4 rounded-xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20">
                     <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2 flex items-center gap-1.5">
                         <i class="fa-solid fa-trophy"></i> Impacto & Logros Clave
@@ -227,7 +231,7 @@ function renderProjects(proyectos) {
 function renderSkills(categorias) {
     const container = document.getElementById('skills-container');
     container.innerHTML = categorias.map(cat => `
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm print-shadow-none">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border ${cat.categoria.includes('Nivel Base') || cat.categoria.includes('Conocimientos Base') ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-200 dark:border-slate-800'} shadow-sm print-shadow-none">
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 rounded-xl bg-blue-600/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
                     <i class="${cat.icono}"></i>
@@ -236,8 +240,8 @@ function renderSkills(categorias) {
             </div>
             <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
                 ${cat.items.map(skill => `
-                    <li class="flex items-center gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-cyan-400"></span>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-cyan-400 mt-2 shrink-0"></span>
                         <span>${escapeHtml(skill)}</span>
                     </li>
                 `).join('')}
@@ -249,7 +253,6 @@ function renderSkills(categorias) {
 function renderCertificates(certificados, filtroActivo) {
     const filtersContainer = document.getElementById('cert-filters');
     const cardsContainer = document.getElementById('certificates-container');
-
     const categorias = ['Todas', ...new Set(certificados.map(c => c.categoria))];
 
     filtersContainer.innerHTML = categorias.map(cat => `
@@ -286,18 +289,17 @@ function renderCertificates(certificados, filtroActivo) {
 }
 
 /* ============================================================================
-   INTERACCIONES Y MODALES PÚBLICOS
+   MODALES Y EVENTOS PÚBLICOS
    ============================================================================ */
 
 window.filterCertificates = function(categoria) {
-    renderCertificates(window.portfolioCore.data.certificados, categoria);
+    renderCertificates(window.portfolioCore.manager.data.certificados, categoria);
     window.portfolioCore.telemetry.registrarEvento('filtrar_certificados', `Filtro: ${categoria}`);
 };
 
 window.openProjectDetail = function(projectId) {
-    const proj = window.portfolioCore.data.proyectos.find(p => p.id === projectId);
+    const proj = window.portfolioCore.manager.data.proyectos.find(p => p.id === projectId);
     if (!proj) return;
-
     window.portfolioCore.telemetry.registrarEvento('ver_proyecto', proj.titulo);
 
     document.getElementById('modal-title').textContent = proj.titulo;
@@ -330,9 +332,8 @@ window.openProjectDetail = function(projectId) {
 };
 
 window.openCertificateDetail = function(certId) {
-    const cert = window.portfolioCore.data.certificados.find(c => c.id === certId);
+    const cert = window.portfolioCore.manager.data.certificados.find(c => c.id === certId);
     if (!cert) return;
-
     window.portfolioCore.telemetry.registrarEvento('ver_certificado', cert.titulo);
 
     document.getElementById('modal-title').textContent = 'Validación de Credencial';
@@ -358,23 +359,21 @@ window.openCertificateDetail = function(certId) {
 };
 
 function setupGlobalEvents() {
-    // Cerrar modal de detalles
     document.getElementById('btn-close-detail').addEventListener('click', () => {
         const modal = document.getElementById('detail-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
     });
 
-    // Botón exportar PDF superior
     document.getElementById('btn-print-cv').addEventListener('click', triggerPrintCV);
 
-    // Tracking delegado para enlaces con atributo data-track
     document.body.addEventListener('click', (e) => {
         const target = e.target.closest('[data-track]');
         if (target) {
-            const tipo = target.getAttribute('data-track');
-            const detalle = target.getAttribute('data-detail') || 'Interacción';
-            window.portfolioCore.telemetry.registrarEvento(tipo, detalle);
+            window.portfolioCore.telemetry.registrarEvento(
+                target.getAttribute('data-track'),
+                target.getAttribute('data-detail') || 'Interacción'
+            );
         }
     });
 }
@@ -385,17 +384,116 @@ function triggerPrintCV() {
 }
 
 /* ============================================================================
-   PANEL DE ANALÍTICA PRIVADO (MODO ADMIN)
+   PANEL PRIVADO: COMPARADOR ATS + TELEMETRÍA
    ============================================================================ */
 
-function setupAdminPanel() {
-    const { admin } = window.portfolioCore;
+function setupAdminAndATSPanel() {
+    const { admin, manager } = window.portfolioCore;
 
     document.getElementById('btn-open-admin').addEventListener('click', openAdminModal);
     document.getElementById('btn-close-admin').addEventListener('click', () => {
         const modal = document.getElementById('admin-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+    });
+
+    // Pestañas del Panel Admin
+    const tabBtnAts = document.getElementById('tab-btn-ats');
+    const tabBtnTel = document.getElementById('tab-btn-telemetry');
+    const tabContentAts = document.getElementById('tab-content-ats');
+    const tabContentTel = document.getElementById('tab-content-telemetry');
+
+    tabBtnAts.addEventListener('click', () => {
+        tabBtnAts.className = "pb-2.5 text-sm font-bold border-b-2 border-blue-600 text-blue-600 dark:text-cyan-400 dark:border-cyan-400 transition";
+        tabBtnTel.className = "pb-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition";
+        tabContentAts.classList.remove('hidden');
+        tabContentTel.classList.add('hidden');
+    });
+
+    tabBtnTel.addEventListener('click', () => {
+        tabBtnTel.className = "pb-2.5 text-sm font-bold border-b-2 border-blue-600 text-blue-600 dark:text-cyan-400 dark:border-cyan-400 transition";
+        tabBtnAts.className = "pb-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition";
+        tabContentTel.classList.remove('hidden');
+        tabContentAts.classList.add('hidden');
+    });
+
+    // Autocompletar slug desde el nombre de empresa
+    const companyInput = document.getElementById('ats-company-name');
+    const slugInput = document.getElementById('ats-ref-slug');
+    companyInput.addEventListener('input', () => {
+        slugInput.value = companyInput.value.toLowerCase().trim().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+    });
+
+    // Ejecutar análisis ATS
+    document.getElementById('btn-run-ats').addEventListener('click', () => {
+        const empresa = companyInput.value.trim() || "Empresa Objetivo";
+        const slug = slugInput.value.trim() || empresa.toLowerCase().replace(/[^a-z0-9]/g, '_');
+        const texto = document.getElementById('ats-job-description').value.trim();
+
+        if (!texto) {
+            showToast('Pega primero la descripción de la vacante', 'error');
+            return;
+        }
+
+        const resultado = manager.atsEngine.analizarYGenerarPerfil(empresa, slug, texto);
+        ultimoPerfilATSGenerado = resultado;
+
+        // Aplicar vista previa inmediata en el CV de fondo
+        manager.aplicarConfiguracionPerfil(resultado);
+        renderFullPortfolio();
+
+        // Renderizar reporte ATS en el modal
+        document.getElementById('ats-result-panel').innerHTML = `
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div>
+                    <div class="text-xs text-slate-500">Compatibilidad Estimada ATS</div>
+                    <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${resultado.score_ats}% Match</div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-blue-600/10 text-blue-600 dark:text-cyan-400 font-bold">
+                    ?ref=${escapeHtml(resultado.slug)}
+                </span>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1.5">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Habilidades Detectadas que ya Dominas (${resultado.presentes.length})
+                </h5>
+                <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    ${resultado.presentes.map(p => `<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">${escapeHtml(p)}</span>`).join('') || '<span class="text-xs text-slate-400">Coincidencia general</span>'}
+                </div>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400 mb-1.5">
+                    <i class="fa-solid fa-plus-circle mr-1"></i> Agregadas Automáticamente en Nivel Base (${resultado.faltantes.length})
+                </h5>
+                <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    ${resultado.faltantes.map(f => `<span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11px] font-medium">${escapeHtml(f)} (Nivel Base)</span>`).join('') || '<span class="text-xs text-slate-400">¡Cubres todos los requisitos técnicos detectados!</span>'}
+                </div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20 text-xs text-slate-600 dark:text-slate-300">
+                <strong>Nuevo Titular Aplicado:</strong> ${escapeHtml(resultado.titulo)}
+            </div>
+        `;
+
+        document.getElementById('ats-actions-bar').classList.remove('hidden');
+        showToast('Vista previa del CV adaptada en pantalla', 'success');
+    });
+
+    // Guardar en Supabase y Copiar Enlace
+    document.getElementById('btn-save-publish-ats').addEventListener('click', async () => {
+        if (!ultimoPerfilATSGenerado) return;
+        try {
+            await admin.guardarPerfilATS(ultimoPerfilATSGenerado);
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?ref=${encodeURIComponent(ultimoPerfilATSGenerado.slug)}`;
+            await navigator.clipboard.writeText(shareUrl);
+            showToast(`Perfil guardado en Supabase y enlace copiado: ?ref=${ultimoPerfilATSGenerado.slug}`, 'success');
+            await refreshSavedProfilesList();
+        } catch (err) {
+            showToast('Error al guardar en Supabase. Verifica la tabla portfolio_perfiles.', 'error');
+        }
     });
 
     // Login Form
@@ -425,10 +523,9 @@ function setupAdminPanel() {
         showToast('Sesión cerrada correctamente', 'info');
     });
 
-    // Botón refrescar analíticas
     document.getElementById('btn-refresh-analytics').addEventListener('click', renderAdminDashboard);
 
-    // Generador de enlaces ?ref=
+    // Generador rápido de enlaces
     const refInput = document.getElementById('ref-generator-input');
     const previewEl = document.getElementById('generated-link-preview');
     const baseUrl = window.location.origin + window.location.pathname;
@@ -439,15 +536,13 @@ function setupAdminPanel() {
         previewEl.textContent = fullUrl;
         return fullUrl;
     };
-
     refInput.addEventListener('input', updateLinkPreview);
     updateLinkPreview();
 
     document.getElementById('btn-copy-ref-link').addEventListener('click', async () => {
-        const urlToCopy = updateLinkPreview();
         try {
-            await navigator.clipboard.writeText(urlToCopy);
-            showToast('Enlace personalizado copiado al portapapeles', 'success');
+            await navigator.clipboard.writeText(updateLinkPreview());
+            showToast('Enlace copiado al portapapeles', 'success');
         } catch {
             showToast('No se pudo copiar automáticamente', 'error');
         }
@@ -469,15 +564,55 @@ async function openAdminModal() {
     }
 }
 
+async function refreshSavedProfilesList() {
+    const container = document.getElementById('saved-profiles-list');
+    const perfiles = await window.portfolioCore.admin.listarPerfilesATS();
+    const baseUrl = window.location.origin + window.location.pathname;
+
+    if (!perfiles.length) {
+        container.innerHTML = '<p class="text-slate-400 col-span-full">Aún no has guardado ediciones personalizadas desde el comparador ATS.</p>';
+        return;
+    }
+
+    container.innerHTML = perfiles.map(p => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div class="truncate">
+                <div class="font-bold text-slate-800 dark:text-white truncate">${escapeHtml(p.empresa)} <span class="text-emerald-500 font-mono">(${p.score_ats}%)</span></div>
+                <div class="text-[11px] font-mono text-blue-600 dark:text-cyan-400">?ref=${escapeHtml(p.slug)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="copyProfileUrl('${baseUrl}?ref=${escapeHtml(p.slug)}')" title="Copiar URL" class="p-1.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-cyan-400 hover:bg-blue-600 hover:text-white transition">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <button onclick="deleteProfileATS('${escapeHtml(p.slug)}')" title="Eliminar" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+window.copyProfileUrl = async function(url) {
+    await navigator.clipboard.writeText(url);
+    showToast('Enlace personalizado copiado', 'success');
+};
+
+window.deleteProfileATS = async function(slug) {
+    await window.portfolioCore.admin.eliminarPerfilATS(slug);
+    showToast(`Perfil ${slug} eliminado`, 'info');
+    await refreshSavedProfilesList();
+};
+
 async function renderAdminDashboard() {
     document.getElementById('admin-login-view').classList.add('hidden');
     document.getElementById('admin-dashboard-view').classList.remove('hidden');
     document.getElementById('btn-admin-logout').classList.remove('hidden');
 
+    await refreshSavedProfilesList();
+
     try {
         const { visitas, eventos } = await window.portfolioCore.admin.cargarAnaliticas();
 
-        // 1. Calcular KPIs
         const totalVisitas = visitas.length;
         const visitasCampana = visitas.filter(v => v.ref !== 'Organico / Directo').length;
         const avgTiempo = totalVisitas > 0
@@ -504,7 +639,6 @@ async function renderAdminDashboard() {
             </div>
         `;
 
-        // 2. Agrupar por Reclutador / Empresa (ref)
         const refMap = {};
         visitas.forEach(v => {
             if (!refMap[v.ref]) {
@@ -514,7 +648,7 @@ async function renderAdminDashboard() {
             refMap[v.ref].totalSeg += (v.duracion_segundos || 0);
         });
 
-        const refsHtml = Object.entries(refMap)
+        document.getElementById('admin-refs-table').innerHTML = Object.entries(refMap)
             .sort((a, b) => b[1].count - a[1].count)
             .map(([refName, stats]) => `
                 <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
@@ -527,10 +661,8 @@ async function renderAdminDashboard() {
                         <div class="text-[11px] text-slate-500 mt-0.5">${Math.round(stats.totalSeg / stats.count)}s prom.</div>
                     </div>
                 </div>
-            `).join('');
-        document.getElementById('admin-refs-table').innerHTML = refsHtml || '<p class="text-slate-400">Sin registros aún.</p>';
+            `).join('') || '<p class="text-slate-400">Sin registros aún.</p>';
 
-        // 3. Secciones más vistas
         const sectionCounts = { Perfil: 0, Experiencia: 0, Proyectos: 0, Habilidades: 0, Certificados: 0 };
         visitas.forEach(v => {
             (v.secciones_vistas || []).forEach(sec => {
@@ -554,7 +686,6 @@ async function renderAdminDashboard() {
             `;
         }).join('');
 
-        // 4. Bitácora cronológica de eventos
         document.getElementById('admin-events-tbody').innerHTML = eventos.slice(0, 50).map(ev => `
             <tr class="hover:bg-slate-100/50 dark:hover:bg-slate-800/40">
                 <td class="py-2 px-3 font-mono text-slate-500 whitespace-nowrap">${formatDate(ev.creado_en)}</td>
@@ -570,7 +701,7 @@ async function renderAdminDashboard() {
 }
 
 /* ============================================================================
-   UTILIDADES UI (TEMA OSCURO, TOASTS, SANITIZACIÓN)
+   UTILIDADES UI
    ============================================================================ */
 
 function initTheme() {
@@ -602,7 +733,7 @@ function showToast(message, type = 'info') {
     setTimeout(() => {
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
-    }, 3000);
+    }, 3200);
 }
 
 function escapeHtml(str) {

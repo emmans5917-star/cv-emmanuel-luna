@@ -20,12 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 4. Iniciar Telemetría Silenciosa
     telemetry.iniciar();
-    if (telemetry.ref !== 'Organico / Directo') {
-        const badge = document.getElementById('tracking-badge');
-        if (badge) {
-            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400"></span> Edición: ${escapeHtml(telemetry.ref)}`;
-        }
-    }
+
 
     // 5. Configurar Eventos y Panel Admin / ATS
     setupGlobalEvents();
@@ -231,7 +226,7 @@ function renderProjects(proyectos) {
 function renderSkills(categorias) {
     const container = document.getElementById('skills-container');
     container.innerHTML = categorias.map(cat => `
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border ${cat.categoria.includes('Nivel Base') || cat.categoria.includes('Conocimientos Base') ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-200 dark:border-slate-800'} shadow-sm print-shadow-none">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm print-shadow-none">
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 rounded-xl bg-blue-600/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
                     <i class="${cat.icono}"></i>

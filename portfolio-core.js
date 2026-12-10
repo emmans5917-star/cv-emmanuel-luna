@@ -1,6 +1,6 @@
 /**
  * portfolio-core.js
- * Capa de Datos Multi-Perfil Profunda, Motor ATS, Telemetría Silenciosa y Lógica de Negocio.
+ * Capa de Datos Multi-Perfil (Local + Supabase), Motor ATS Real, Telemetría y Analítica.
  */
 
 const SUPABASE_CONFIG = {
@@ -13,7 +13,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABAS
 /**
  * DATOS BASE MAESTROS DEL PORTAFOLIO (Emmanuel Luna Yáñez)
  */
-const PORTFOLIO_DATA = {
+const BASE_PORTFOLIO_DATA = {
     perfil: {
         nombre: "Emmanuel Luna Yáñez",
         titulo: "Arquitecto de Infraestructura TI, Ciberseguridad & Soluciones Serverless",
@@ -101,7 +101,7 @@ const PORTFOLIO_DATA = {
             categoria: "Arquitectura Full-Stack Serverless & FinTech",
             resumen: "Aplicación web progresiva de grado productivo diseñada para el control estratégico de líneas de crédito, proyección automatizada de fechas de corte/pago, amortización de Meses Sin Intereses (MSI) y optimización de liquidez personal.",
             stack: ["PostgreSQL", "Supabase Auth", "Row Level Security (RLS)", "JavaScript ES6+ (POO)", "Tailwind CSS", "IA-Assisted Engineering"],
-            arquitectura: "Arquitectura 100% Serverless orientada a eventos y programación orientada a objetos en el cliente. Implementa aislamiento estricto de datos multi-usuario mediante políticas RLS nativas en PostgreSQL y autenticación basada en JWT, eliminando la necesidad de servidores backend tradicionales y garantizando latencia mínima.",
+            arquitectura: "Arquitectura 100% Serverless orientada a eventos y programación orientada a objetos en el cliente. Implementa aislamiento estricto de datos multi-usuario mediante políticas RLS nativas en PostgreSQL y autenticación basada en JWT.",
             caracteristicas: [
                 "Motor de cálculo financiero dinámico para ciclos de facturación, fechas límite de pago y capacidad de endeudamiento.",
                 "Seguridad de grado bancario a nivel de fila (RLS) en PostgreSQL que impide el acceso cruzado entre cuentas.",
@@ -131,9 +131,9 @@ const PORTFOLIO_DATA = {
             destacado: false,
             titulo: "Portafolio Multi-Perfil con Motor ATS & Telemetría en Tiempo Real",
             categoria: "Ingeniería Frontend & Cloud Telemetry",
-            resumen: "Sistema de marca personal adaptable dinámicamente por vacante (?ref=empresa), rastreo silencioso de engagement de reclutadores mediante IntersectionObserver y panel ejecutivo protegido.",
+            resumen: "Sistema de marca personal adaptable dinámicamente por vacante (?ref=empresa), analizador de compatibilidad ATS y rastreo silencioso de engagement.",
             stack: ["HTML5 Semántico", "Vanilla JS Modular", "Supabase RPC", "PostgreSQL", "Tailwind CSS"],
-            arquitectura: "Separación estricta entre capa de datos/telemetría (core) y renderizado reactivo (UI). Utiliza funciones PostgreSQL SECURITY DEFINER para permitir escritura anónima controlada sin exponer permisos de lectura.",
+            arquitectura: "Separación estricta entre capa de datos/telemetría (core) y renderizado reactivo (UI). Utiliza funciones PostgreSQL SECURITY DEFINER para telemetría anónima controlada.",
             caracteristicas: [
                 "Adaptación profunda de experiencia, métricas y habilidades según el parámetro URL (?ref=).",
                 "Medición real de lectura por sección y bitácora cronológica de eventos.",
@@ -164,7 +164,6 @@ const PORTFOLIO_DATA = {
         {
             categoria: "Arquitectura & Lógica de Negocio (POO)",
             icono: "fa-solid fa-cubes",
-            color: "blue",
             items: [
                 "Programación Orientada a Objetos (POO)",
                 "Modelado de Reglas de Negocio",
@@ -177,7 +176,6 @@ const PORTFOLIO_DATA = {
         {
             categoria: "Ciberseguridad, Redes & Cloud Híbrido",
             icono: "fa-solid fa-shield-halved",
-            color: "cyan",
             items: [
                 "FortiGate (SD-WAN, VPN IPsec/SSL, ZTNA)",
                 "EDR Corporativo (CrowdStrike Falcon, SentinelOne)",
@@ -190,7 +188,6 @@ const PORTFOLIO_DATA = {
         {
             categoria: "Backend, Bases de Datos & Serverless",
             icono: "fa-solid fa-database",
-            color: "emerald",
             items: [
                 "PostgreSQL & SQL Server (Consultas y Optimización)",
                 "Supabase (BaaS, Auth JWT, RPC Functions)",
@@ -203,7 +200,6 @@ const PORTFOLIO_DATA = {
         {
             categoria: "Desarrollo Web Moderno (Frontend)",
             icono: "fa-solid fa-code",
-            color: "indigo",
             items: [
                 "JavaScript Moderno (ES6+ Async/Await)",
                 "HTML5 Semántico & Arquitectura CSS",
@@ -214,16 +210,15 @@ const PORTFOLIO_DATA = {
             ]
         },
         {
-            categoria: "Ingeniería Asistida por IA & Herramientas",
+            categoria: "Gobierno TI, Auditoría & Herramientas",
             icono: "fa-solid fa-microchip",
-            color: "purple",
             items: [
                 "Desarrollo Acelerado & Arquitectura con LLMs",
-                "Prompt Engineering Técnico & Revisión de Código",
+                "Root Cause Analysis (RCA) & Documentación Técnica",
                 "Git & Control de Versiones (GitHub)",
                 "ITAM & ITSM (Snipe-IT, GLPI, ManageEngine, ServiceNow)",
                 "Diagnóstico Avanzado de Red (TCP/IP Suite)",
-                "Inglés Técnico Intermedio | Francés Básico"
+                "Inglés Profesional (B2+) | Francés Básico"
             ]
         }
     ],
@@ -343,141 +338,214 @@ const PORTFOLIO_DATA = {
 };
 
 /**
- * PERFILES PROFUNDOS POR VACANTE (?ref=clave)
- * Modifica Hero, Métricas, Proyecto Estrella, Experiencia Laboral y Habilidades Base.
+ * MOTOR ATS INTELIGENTE
+ * Analiza cualquier vacante, calcula % de compatibilidad y genera la configuración completa del CV.
  */
-const PERFILES_VACANTES = {
-    qvitek: {
-        titulo: "Coordinador de Infraestructura TI, Redes & Seguridad (Entorno Automotriz / 24-7)",
-        subtitulo: "VMware ESXi/vCenter, Redes Cisco/Meraki, Fortinet NGFW/VPN, Veeam DRP/BCP, Administración de Site/UPS & Coordinación NOC/SOC",
-        disponibilidad: "Edición Especializada: Infraestructura Crítica & Proyectos TI • Qvitek",
-        resumen: "Ingeniero en Tecnologías de la Información con +7 años de experiencia liderando proyectos de migración de servidores, redes LAN/WAN/WLAN (Cisco, Meraki, VoIP), virtualización VMware y seguridad perimetral Fortinet en plantas de manufactura continua 24/7. Amplia trayectoria gestionando respaldos críticos con Veeam Backup, pruebas de DRP/BCP, administración de centros de cómputo (Site y UPS), coordinación con equipos NOC/SOC, negociación con proveedores bajo SLAs estrictos y preparación de evidencias para auditorías de seguridad.",
-        metricas: [
-            { valor: "+7 Años", etiqueta: "Infraestructura & Redes 24/7" },
-            { valor: "0 Paros", etiqueta: "En Migraciones de Servidores" },
-            { valor: "VMware + Meraki", etiqueta: "Fortinet & Veeam DRP/BCP" },
-            { valor: "Site & SLAs", etiqueta: "Gestión de Proyectos & NOC/SOC" }
-        ],
-        proyectoEstrellaId: "proj-renovacion-site",
-        experienciaOverrides: {
-            "exp-lavin": {
-                puesto: "Coordinador de Infraestructura TI, Redes, Respaldos y Seguridad Perimetral",
-                resumen: "Diseño y coordinación de proyectos de migración de servidores y puntos de acceso, administración de VMware ESXi, redes Cisco/Meraki, firewalls Fortinet, Veeam Backup y planes DRP/BCP.",
-                responsabilidades: [
-                    "Virtualización y Centros de Cómputo (Site / UPS): Administración de servidores físicos y virtuales Windows y Linux en VMware ESXi, gestión de Active Directory, controladores de dominio (DC), DNS, DHCP y monitoreo integral de cuarto de servidores y sistemas UPS.",
-                    "Respaldos Críticos (Veeam) y Continuidad DRP / BCP: Administración, monitoreo y actualización de políticas de respaldo mediante Veeam Backup & Replication y almacenamiento NAS, ejecutando pruebas periódicas del Plan de Contingencia y DRP/BCP.",
-                    "Redes Cisco / Meraki y Seguridad Perimetral (Fortinet / SOC): Supervisión de switches Meraki, puntos de acceso, VLANs y enlaces LAN/WAN; configuración de reglas de firewall Fortinet, túneles VPN y controles de seguridad endpoint junto con equipos de monitoreo.",
-                    "Gestión de Incidentes, Proveedores y Auditorías TI: Coordinación de atención a incidentes con proveedores bajo SLAs estrictos, gestión de proyectos y cambios de infraestructura, control de inventarios (Snipe-IT) y preparación de evidencias para auditorías.",
-                    "Continuidad de Bases de Datos y ERP: Supervisión de disponibilidad y mantenimiento de bases de datos SQL para SAP Business One."
-                ]
-            }
-        },
-        habilidadesConocimientosBase: {
-            categoria: "Infraestructura Avanzada & Cumplimiento (Nivel Base / Fundamentos)",
-            icono: "fa-solid fa-layer-group",
-            items: [
-                "Hiperconvergencia (HCI): Arquitectura Dell VxRail Manager y almacenamiento vSAN / SAN (Conocimientos Base)",
-                "Seguridad de Datos: Controles de prevención de pérdida de datos (DLP) en Fortinet (Conocimientos Base)",
-                "Normativas y Auditoría Automotriz: Marcos de control ISO 27001 y estándares TISAX (Fundamentos)",
-                "Inglés Técnico y Conversacional (B2+) para coordinación con equipos globales"
-            ]
-        },
-        ordenHabilidades: [1, 4, 0, 2, 3]
-    },
-
-    hyundai: {
-        titulo: "IT Security Sr. Specialist & Network Security Architect",
-        subtitulo: "Ciberdefensa Perimetral (FortiGate/EDR), Gestión de Incidentes (RCA / SLAs), Windows/Linux Hardening & Continuidad Industrial 24/7",
-        disponibilidad: "Edición Ejecutiva: IT Security & Network Operations • Hyundai Autoever",
-        resumen: "Ingeniero en Tecnologías de la Información con +7 años de experiencia asegurando infraestructuras críticas, redes corporativas y entornos de manufactura continua 24/7. Especializado en administración y actualización de soluciones de seguridad (FortiGate NGFW, SD-WAN, VPN IPsec/SSL, ZTNA, CrowdStrike Falcon, SentinelOne), gobierno de accesos (Active Directory / Entra ID), análisis de causa raíz (RCA), documentación para Security Assessments, control de contratos/garantías de seguridad y cumplimiento estricto de SLAs bajo entornos híbridos Windows Server y Linux.",
-        metricas: [
-            { valor: "+7 Años", etiqueta: "Seguridad & Redes Críticas" },
-            { valor: "NSE 1-3", etiqueta: "FortiGate NGFW + ZTNA" },
-            { valor: "EDR + Hardening", etiqueta: "CrowdStrike & SentinelOne" },
-            { valor: "RCA & SLAs", etiqueta: "Security Assessments" }
-        ],
-        proyectoEstrellaId: "proj-renovacion-site",
-        experienciaOverrides: {
-            "exp-lavin": {
-                puesto: "Coordinador de Seguridad TI, Ciberdefensa y Operaciones de Red",
-                resumen: "Administración y actualización de soluciones de seguridad perimetral y endpoint, gobierno de accesos, análisis de causa raíz (RCA) y documentación para Security Assessments.",
-                responsabilidades: [
-                    "Gestión y Actualización de Soluciones de Seguridad: Administración, monitoreo y upgrade de firewalls FortiGate (NGFW, SD-WAN, VPN IPsec/SSL, ZTNA) y plataformas EDR (CrowdStrike Falcon, SentinelOne) para protección continua de activos.",
-                    "Control de Accesos y Endurecimiento de SO (Windows / Linux): Supervisión de accesos de usuarios a la red mediante Active Directory, Microsoft Entra ID y GPO; aplicación de Windows Hardening y administración en entornos Linux.",
-                    "Atención a Incidentes de Seguridad, RCA y SLAs: Resolución de fallas de seguridad bajo SLAs estrictos, elaborando reportes detallados con Root Cause Analysis (RCA), línea de tiempo y contramedidas para dirección.",
-                    "Documentación, Políticas y Contratos de Seguridad: Ejecución de checklists diarios, desarrollo de políticas y procedimientos, levantamiento de evidencias para Security Assessments y control de contratos y garantías con fabricantes."
-                ]
-            }
-        },
-        habilidadesConocimientosBase: {
-            categoria: "Seguridad Ofensiva & Linux Enterprise (Nivel Base / Intermedio)",
-            icono: "fa-solid fa-terminal",
-            items: [
-                "Administración Linux (RHEL / Rocky / Kali): Gestión de servicios systemd, firewalld, análisis de logs (/var/log) y SSH",
-                "Auditoría de Vulnerabilidades & Pentesting Web (OWASP — Certificación Udemy)",
-                "Cumplimiento Normativo & Gestión de Riesgos (Certificación G DATA CyberDefense AG — GDPR / BYOD)",
-                "Inglés Avanzado / Profesional (B2+) para reportes ejecutivos y soporte a Headquarter"
-            ]
-        },
-        ordenHabilidades: [1, 4, 0, 2, 3]
+class ATSCompatibilityEngine {
+    constructor() {
+        this.catalogoHabilidades = [
+            { keyword: "vmware", label: "VMware (ESXi / vCenter)", dominio: "Infraestructura", core: true },
+            { keyword: "esxi", label: "VMware ESXi", dominio: "Infraestructura", core: true },
+            { keyword: "vcenter", label: "VMware vCenter", dominio: "Infraestructura", core: true },
+            { keyword: "vxrail", label: "Dell VxRail Manager & Hiperconvergencia (HCI)", dominio: "Infraestructura", core: false },
+            { keyword: "vsan", label: "Almacenamiento vSAN / SAN", dominio: "Infraestructura", core: false },
+            { keyword: "nas", label: "Almacenamiento NAS & Respaldos", dominio: "Infraestructura", core: true },
+            { keyword: "windows", label: "Windows Server (2016–2022) & Hardening", dominio: "Sistemas", core: true },
+            { keyword: "linux", label: "Sistemas Linux (RHEL / Rocky / Kali)", dominio: "Sistemas", core: true },
+            { keyword: "red hat", label: "Red Hat Enterprise Linux (RHEL)", dominio: "Sistemas", core: false },
+            { keyword: "ansible", label: "Automatización con Ansible (Playbooks YAML)", dominio: "Automatización", core: false },
+            { keyword: "powershell", label: "Scripting & Automatización PowerShell", dominio: "Automatización", core: false },
+            { keyword: "active directory", label: "Active Directory, GPO, DNS, DHCP & DC", dominio: "Identidad", core: true },
+            { keyword: "entra id", label: "Microsoft Entra ID (Azure AD)", dominio: "Identidad", core: true },
+            { keyword: "fortinet", label: "Firewalls Fortinet / FortiGate (NGFW, VPN, SD-WAN)", dominio: "Ciberseguridad", core: true },
+            { keyword: "fortigate", label: "FortiGate NGFW / ZTNA", dominio: "Ciberseguridad", core: true },
+            { keyword: "vpn", label: "Túneles VPN IPsec / SSL & Acceso Remoto", dominio: "Ciberseguridad", core: true },
+            { keyword: "dlp", label: "Prevención de Pérdida de Datos (DLP)", dominio: "Ciberseguridad", core: false },
+            { keyword: "edr", label: "EDR Corporativo (CrowdStrike Falcon / SentinelOne)", dominio: "Ciberseguridad", core: true },
+            { keyword: "cisco", label: "Redes Cisco (Switching, Routing, VoIP)", dominio: "Redes", core: true },
+            { keyword: "meraki", label: "Cisco Meraki (Switches & Access Points)", dominio: "Redes", core: true },
+            { keyword: "vlan", label: "Segmentación de Redes por VLANs", dominio: "Redes", core: true },
+            { keyword: "voip", label: "Telefonía Empresarial VoIP", dominio: "Redes", core: true },
+            { keyword: "veeam", label: "Veeam Backup & Replication", dominio: "Continuidad", core: true },
+            { keyword: "drp", label: "Planes de Recuperación ante Desastres (DRP / BCP)", dominio: "Continuidad", core: true },
+            { keyword: "bcp", label: "Business Continuity Plan (BCP)", dominio: "Continuidad", core: true },
+            { keyword: "ups", label: "Administración de Site / Centros de Cómputo & UPS", dominio: "Infraestructura", core: true },
+            { keyword: "sla", label: "Gestión de Incidentes & Cumplimiento de SLAs", dominio: "Gobierno", core: true },
+            { keyword: "noc", label: "Coordinación Operativa con NOC / SOC", dominio: "Gobierno", core: true },
+            { keyword: "soc", label: "Operaciones de Seguridad (SOC) & Respuesta", dominio: "Ciberseguridad", core: true },
+            { keyword: "iso 27001", label: "Marcos de Seguridad ISO 27001", dominio: "Auditoría", core: false },
+            { keyword: "tisax", label: "Estándar Automotriz TISAX & Evidencias de Auditoría", dominio: "Auditoría", core: false },
+            { keyword: "sql", label: "Bases de Datos SQL / PostgreSQL", dominio: "Datos", core: true },
+            { keyword: "postgresql", label: "PostgreSQL & Row Level Security (RLS)", dominio: "Datos", core: true },
+            { keyword: "aws", label: "Amazon Web Services (AWS Cloud)", dominio: "Cloud", core: true },
+            { keyword: "sap", label: "Soporte e Integración ERP (SAP Business One)", dominio: "ERP", core: true }
+        ];
     }
-};
 
-/**
- * APLICAR ADAPTACIÓN PROFUNDA SEGÚN EL PARÁMETRO ?ref=
- */
-(function aplicarPerfilDinamico() {
-    const params = new URLSearchParams(window.location.search);
-    const refRaw = (params.get('ref') || '').toLowerCase().trim();
+    analizarYGenerarPerfil(empresa, slug, textoOferta) {
+        const lower = textoOferta.toLowerCase();
+        const presentes = [];
+        const faltantes = [];
+        const vistas = new Set();
 
-    const claveMatch = Object.keys(PERFILES_VACANTES).find(
-        key => refRaw.includes(key)
-    );
+        this.catalogoHabilidades.forEach(item => {
+            if (lower.includes(item.keyword) && !vistas.has(item.label)) {
+                vistas.add(item.label);
+                if (item.core) {
+                    presentes.push(item);
+                } else {
+                    faltantes.push(item);
+                }
+            }
+        });
 
-    if (claveMatch) {
-        const cfg = PERFILES_VACANTES[claveMatch];
+        const total = presentes.length + faltantes.length;
+        // Ponderar: las que ya dominas valen 100%, las faltantes cuentan como cobertura parcial al agregarlas en nivel base
+        const score = total > 0
+            ? Math.min(98, Math.round(((presentes.length + (faltantes.length * 0.45)) / total) * 100))
+            : 88;
 
-        // 1. Adaptar Hero y Métricas
-        PORTFOLIO_DATA.perfil.titulo = cfg.titulo;
-        PORTFOLIO_DATA.perfil.subtitulo = cfg.subtitulo;
-        PORTFOLIO_DATA.perfil.disponibilidad = cfg.disponibilidad;
-        PORTFOLIO_DATA.perfil.resumen = cfg.resumen;
-        if (cfg.metricas) PORTFOLIO_DATA.perfil.metricas = cfg.metricas;
+        // Detectar enfoque principal de la vacante
+        const esSeguridad = (lower.includes('security') || lower.includes('seguridad') || lower.includes('soc') || lower.includes('fortinet')) && !lower.includes('meraki');
+        const esDesarrollo = lower.includes('developer') || lower.includes('desarrollador') || lower.includes('fullstack') || lower.includes('postgresql');
 
-        // 2. Cambiar Proyecto Estrella destacado
-        if (cfg.proyectoEstrellaId) {
-            PORTFOLIO_DATA.proyectos.forEach(p => {
-                p.destacado = (p.id === cfg.proyectoEstrellaId);
-            });
-            // Mover el proyecto estrella al inicio de la lista
-            PORTFOLIO_DATA.proyectos.sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+        let tituloGenerado = `Coordinador de Infraestructura TI, Redes & Seguridad (${empresa})`;
+        let proyectoEstrellaId = "proj-renovacion-site";
+
+        if (esDesarrollo) {
+            tituloGenerado = `Full-Stack Serverless Architect & Cloud Security Engineer (${empresa})`;
+            proyectoEstrellaId = "proj-finanzasmx";
+        } else if (esSeguridad) {
+            tituloGenerado = `IT Security Sr. Specialist & Network Security Architect (${empresa})`;
+            proyectoEstrellaId = "proj-renovacion-site";
         }
 
-        // 3. Adaptar puestos, resúmenes y viñetas de Experiencia Laboral
-        if (cfg.experienciaOverrides) {
-            PORTFOLIO_DATA.experiencia.forEach(exp => {
-                if (cfg.experienciaOverrides[exp.id]) {
-                    Object.assign(exp, cfg.experienciaOverrides[exp.id]);
+        const topKeywords = presentes.slice(0, 6).map(p => p.label.split('(')[0].trim()).join(', ');
+        const subtituloGenerado = topKeywords
+            ? `Especialista en ${topKeywords} • Continuidad Operativa 24/7`
+            : "VMware ESXi, Redes Cisco/Meraki, Fortinet NGFW, Veeam DRP/BCP & Gobierno TI";
+
+        const resumenGenerado = `Ingeniero en Tecnologías de la Información con +7 años de trayectoria liderando operaciones críticas 24/7, alineado a los requerimientos de ${empresa}. Experiencia comprobada en ${topKeywords || 'infraestructura híbrida, redes segmentadas, ciberseguridad perimetral y continuidad operativa'}, gestión de proyectos tecnológicos, análisis de causa raíz (RCA), cumplimiento estricto de SLAs y coordinación con proveedores y equipos especializados.`;
+
+        // Construir habilidades base (las que pide la vacante y el usuario maneja a nivel fundamentos)
+        const habilidadesBase = faltantes.map(f => `${f.label} — Nivel Base / Fundamentos`);
+
+        // Reescribir dinámicamente el puesto principal para reflejar palabras clave de la vacante
+        const experienciaOverrides = {
+            "exp-lavin": {
+                puesto: tituloGenerado,
+                resumen: `Liderazgo integral de operaciones TI, arquitectura de red, ciberseguridad y continuidad operativa enfocado en estándares corporativos (${empresa}).`,
+                responsabilidades: [
+                    `Arquitectura y Operación Core: Administración de servidores físicos y virtuales (VMware ESXi, Windows Server, Linux), gobierno de identidades (Active Directory, Entra ID, DNS, DHCP) y supervisión de Site / UPS.`,
+                    `Seguridad Perimetral y Redes: Gestión de firewalls Fortinet (reglas, VPN IPsec/SSL, SD-WAN), redes Cisco/Meraki, VLANs y protección EDR (CrowdStrike Falcon, SentinelOne).`,
+                    `Continuidad de Negocio (Veeam DRP / BCP): Ejecución y monitoreo de respaldos empresariales, almacenamiento NAS y pruebas periódicas de recuperación ante desastres.`,
+                    `Gestión de Incidentes, SLAs y Auditorías: Atención de incidencias bajo SLAs estrictos, análisis de causa raíz (RCA), coordinación con proveedores y levantamiento de evidencias técnicas.`
+                ]
+            }
+        };
+
+        return {
+            slug: slug || empresa.toLowerCase().replace(/[^a-z0-9]/g, '_'),
+            empresa,
+            score_ats: score,
+            titulo: tituloGenerado,
+            subtitulo: subtituloGenerado,
+            disponibilidad: `Edición Optimizada ATS (${score}% Match) • ${empresa}`,
+            resumen: resumenGenerado,
+            metricas: [
+                { valor: `${score}% ATS`, etiqueta: `Compatibilidad ${empresa}` },
+                { valor: "+7 Años", etiqueta: "Operación Crítica 24/7" },
+                { valor: "0 Paros", etiqueta: "Migraciones & Proyectos" },
+                { valor: "SLAs & DRP", etiqueta: "Seguridad & Continuidad" }
+            ],
+            proyecto_estrella_id: proyectoEstrellaId,
+            experiencia_overrides: experienciaOverrides,
+            habilidades_base: habilidadesBase,
+            orden_habilidades: esDesarrollo ? [0, 2, 3, 1, 4] : [1, 4, 0, 2, 3],
+            presentes: presentes.map(p => p.label),
+            faltantes: faltantes.map(f => f.label)
+        };
+    }
+}
+
+/**
+ * GESTOR DE DATOS DEL PORTAFOLIO (Aplica perfiles desde Supabase o LocalStorage)
+ */
+class PortfolioManager {
+    constructor() {
+        this.data = JSON.parse(JSON.stringify(BASE_PORTFOLIO_DATA));
+        this.atsEngine = new ATSCompatibilityEngine();
+        this.perfilActivoSlug = 'default';
+    }
+
+    async inicializarPerfilDesdeURL() {
+        const params = new URLSearchParams(window.location.search);
+        const refRaw = (params.get('ref') || '').toLowerCase().trim();
+        if (!refRaw) return;
+
+        try {
+            // 1. Buscar si existe un perfil adaptado en Supabase para ese ?ref=
+            const { data, error } = await supabaseClient
+                .from('portfolio_perfiles')
+                .select('*')
+                .eq('slug', refRaw)
+                .maybeSingle();
+
+            if (!error && data) {
+                this.aplicarConfiguracionPerfil(data);
+                return;
+            }
+        } catch (e) {
+            console.debug('Fallback to local profile check');
+        }
+
+        // 2. Fallback: revisar si hay vista previa local recién generada en sessionStorage
+        const localDraft = sessionStorage.getItem(`ats_draft_${refRaw}`);
+        if (localDraft) {
+            this.aplicarConfiguracionPerfil(JSON.parse(localDraft));
+        }
+    }
+
+    aplicarConfiguracionPerfil(cfg) {
+        this.perfilActivoSlug = cfg.slug;
+        this.data = JSON.parse(JSON.stringify(BASE_PORTFOLIO_DATA));
+
+        this.data.perfil.titulo = cfg.titulo;
+        this.data.perfil.subtitulo = cfg.subtitulo;
+        this.data.perfil.disponibilidad = cfg.disponibilidad;
+        this.data.perfil.resumen = cfg.resumen;
+        if (cfg.metricas) this.data.perfil.metricas = cfg.metricas;
+
+        if (cfg.proyecto_estrella_id) {
+            this.data.proyectos.forEach(p => {
+                p.destacado = (p.id === cfg.proyecto_estrella_id);
+            });
+            this.data.proyectos.sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+        }
+
+        if (cfg.experiencia_overrides) {
+            this.data.experiencia.forEach(exp => {
+                if (cfg.experiencia_overrides[exp.id]) {
+                    Object.assign(exp, cfg.experiencia_overrides[exp.id]);
                 }
             });
         }
 
-        // 4. Reordenar Habilidades e insertar tarjeta de Conocimientos Base / Fundamentos
-        if (Array.isArray(cfg.ordenHabilidades)) {
-            PORTFOLIO_DATA.habilidades = cfg.ordenHabilidades
-                .map(idx => PORTFOLIO_DATA.habilidades[idx])
+        if (Array.isArray(cfg.orden_habilidades)) {
+            this.data.habilidades = cfg.orden_habilidades
+                .map(idx => this.data.habilidades[idx])
                 .filter(Boolean);
         }
-        if (cfg.habilidadesConocimientosBase) {
-            PORTFOLIO_DATA.habilidades.splice(1, 0, {
-                categoria: cfg.habilidadesConocimientosBase.categoria,
-                icono: cfg.habilidadesConocimientosBase.icono,
-                color: "amber",
-                items: cfg.habilidadesConocimientosBase.items
+
+        if (Array.isArray(cfg.habilidades_base) && cfg.habilidades_base.length > 0) {
+            this.data.habilidades.splice(1, 0, {
+                categoria: `Conocimientos Base & Marcos Solicitados (${cfg.empresa})`,
+                icono: "fa-solid fa-layer-group",
+                items: cfg.habilidades_base
             });
         }
     }
-})();
+}
 
 /**
  * MOTOR DE TELEMETRÍA SILENCIOSA (SUPABASE)
@@ -589,9 +657,7 @@ class TelemetryEngine {
                 p_duracion: duracionSegundos,
                 p_secciones: Array.from(this.seccionesVistas)
             });
-        } catch (e) {
-            // Silencioso
-        }
+        } catch (e) {}
     }
 
     async registrarEvento(tipoEvento, detalle) {
@@ -605,14 +671,12 @@ class TelemetryEngine {
                     tipo_evento: tipoEvento,
                     detalle: detalle.substring(0, 250)
                 }]);
-        } catch (e) {
-            // Silencioso
-        }
+        } catch (e) {}
     }
 }
 
 /**
- * SERVICIO DE ADMINISTRACIÓN Y ANALÍTICA (SUPABASE AUTH + RLS)
+ * SERVICIO DE ADMINISTRACIÓN, ANALÍTICA Y PUBLICACIÓN DE PERFILES ATS
  */
 class AdminAnalyticsService {
     async obtenerSesion() {
@@ -628,6 +692,48 @@ class AdminAnalyticsService {
 
     async cerrarSesion() {
         await supabaseClient.auth.signOut();
+    }
+
+    async guardarPerfilATS(perfilObj) {
+        const payload = {
+            slug: perfilObj.slug,
+            empresa: perfilObj.empresa,
+            score_ats: perfilObj.score_ats,
+            titulo: perfilObj.titulo,
+            subtitulo: perfilObj.subtitulo,
+            disponibilidad: perfilObj.disponibilidad,
+            resumen: perfilObj.resumen,
+            metricas: perfilObj.metricas,
+            proyecto_estrella_id: perfilObj.proyecto_estrella_id,
+            experiencia_overrides: perfilObj.experiencia_overrides,
+            habilidades_base: perfilObj.habilidades_base,
+            orden_habilidades: perfilObj.orden_habilidades
+        };
+
+        const { error } = await supabaseClient
+            .from('portfolio_perfiles')
+            .upsert([payload], { onConflict: 'slug' });
+
+        if (error) throw error;
+        return payload;
+    }
+
+    async listarPerfilesATS() {
+        const { data, error } = await supabaseClient
+            .from('portfolio_perfiles')
+            .select('*')
+            .order('creado_en', { ascending: false });
+
+        if (error) return [];
+        return data || [];
+    }
+
+    async eliminarPerfilATS(slug) {
+        const { error } = await supabaseClient
+            .from('portfolio_perfiles')
+            .delete()
+            .eq('slug', slug);
+        if (error) throw error;
     }
 
     async cargarAnaliticas() {
@@ -655,7 +761,7 @@ class AdminAnalyticsService {
 }
 
 window.portfolioCore = {
-    data: PORTFOLIO_DATA,
+    manager: new PortfolioManager(),
     telemetry: new TelemetryEngine(),
     admin: new AdminAnalyticsService()
 };
